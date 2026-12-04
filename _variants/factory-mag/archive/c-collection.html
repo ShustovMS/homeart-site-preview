@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C · Коллекция — Rimadesio — концепт</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/factory-mag/mag.css">
+<link rel="stylesheet" href="_variants/factory-mag/archive/c.css">
+<style>
+/* C · ЧЁРНЫЙ НОМЕР — уровень «Коллекция»: название поверх фото, тезисы стопкой карточек, детали, место среди систем */
+.cq-stack .c-card__t h2{color:#fff;font-size:clamp(26px,2.6vw,40px);margin-top:16px;max-width:none}
+.cq-stack .c-card .mg-body{font-size:16px;margin-top:20px;max-width:46ch}
+.cq-stack .c-card__t>p.mg-kicker{color:var(--sand)}
+.cq-stack .c-card__n{font-family:var(--display);font-weight:500;font-size:13px;color:var(--sand)}
+
+.cq-place h2{color:#fff}
+.cq-place__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,120px);margin-top:40px}
+.cq-place dl{border-top:1px solid rgba(231,230,230,.14)}
+.cq-place dl>div{padding:16px 0;border-bottom:1px solid rgba(231,230,230,.14)}
+.cq-place dt{font-family:var(--display);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.cq-place dd{margin-top:6px;font-size:15px;line-height:1.55;color:#a6a29a}
+.cq-place .btn{margin-top:28px}
+.cq-oth{display:flex;gap:8px;height:420px}
+.cq-oth a{position:relative;flex:1;border-radius:var(--r-lg);overflow:hidden;color:#fff;transition:flex .6s cubic-bezier(.23,1,.32,1)}
+.cq-oth .mg-ph{position:absolute;inset:0;border-radius:0;background:var(--ink-soft)}
+.cq-oth a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,33,33,0) 45%,rgba(33,33,33,.85))}
+.cq-oth span{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;display:grid;gap:6px}
+.cq-oth b{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(18px,1.6vw,26px)}
+.cq-oth small{font-size:13px;color:#e7e6e6;opacity:.85}
+@media (hover:hover){.cq-oth:hover a{flex:.8}.cq-oth a:hover{flex:1.6}}
+@media (max-width:980px){.cq-place__grid{grid-template-columns:1fr}}
+@media (max-width:760px){.cq-oth{flex-direction:column;height:auto}.cq-oth a{flex:none;height:200px}}
+</style>
+</head>
+<body class="mag c" data-page="kitchen" data-root="">
+<div id="hdr"></div>
+<main id="page"></main>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="_variants/factory-mag/rimadesio.js"></script>
+<script src="_variants/factory-mag/rimadesio-levels.js"></script>
+<script src="_variants/factory-mag/mag.js"></script>
+<script>
+const { M, esc, img, ph } = MG;
+const c = MG.lv.col;
+const n = i => String(i + 1).padStart(2, '0');
+const DET = [5, 6, 7, 2, 3].filter(k => c.photos[k]);   // фото для блока «Детали»
+// длинное название (Dress Bold) уменьшаем, чтобы влезло в ширину экрана
+document.documentElement.style.setProperty('--mast', Math.min(17.2, 150 / c.name.length).toFixed(1) + 'vw');
+// карточки стопки: устройство + три тезиса, у каждой своё фото
+const cards = [
+  { kick: c.kind, h: c.h2, p: c.lead, k: 1 },
+  ...c.specs.map((s, i) => ({ kick: 'Особенность', h: s.k, p: s.v, k: [2, 3, 4][i] })),
+];
+document.getElementById('page').innerHTML = `
+<section class="c-hero" data-hdr-over>
+  ${MG.crumbs()}
+  ${MG.h1('Гардеробная', c.name)}
+  <div class="wrap c-hero__ph"><div class="mg-ph">${img(c.photos[0], { eager: 1 })}</div></div>
+  <div class="wrap c-hero__row">
+    <p>${esc(c.short)}</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <button type="button" class="btn btn--light" data-call="${esc(M.name)}: ${esc(c.name)}">${esc(M.cta.btn)}</button>
+      <button type="button" class="btn btn--ghost-light" data-gallery="${c.slug}">Все фото · ${c.photos.length}</button>
+    </div>
+  </div>
+</section>
+${MG.sub()}
+
+<section class="c-stack cq-stack wrap" aria-label="${esc(c.name)}: устройство и особенности">
+  ${cards.map((x, i) => `<article class="c-card"><div class="c-card__in">
+    ${ph(c, x.k)}
+    <div class="c-card__t">
+      <div>
+        <div class="c-card__top"><p class="mg-kicker">${esc(x.kick)}</p><span class="c-card__n">${n(i)} / ${n(cards.length - 1)}</span></div>
+        <h2>${esc(x.h)}</h2>
+        <p class="mg-body">${esc(x.p)}</p>
+      </div>
+    </div>
+  </div></article>`).join('')}
+</section>
+
+<section class="sec c-det"><div class="wrap">
+  <h2>Детали</h2>
+  <div class="c-bento">
+    ${DET.map(k => `<a class="reveal" href="${MG.href('col', c.slug)}" data-gallery="${c.slug}" data-start="${k}">
+      <div class="mg-ph">${img(c.photos[k])}</div><p class="mg-cap">${esc(c.photos[k].alt)}</p></a>`).join('')}
+  </div>
+</div></section>
+
+<section class="sec cq-place"><div class="wrap">
+  <p class="mg-kicker">Среди систем ${esc(M.name)}</p><h2 style="margin-top:16px">${esc(c.name)} в сравнении</h2>
+  <div class="cq-place__grid">
+    <div><dl>${M.compareRows.filter(r => r.k !== 'marks').map(r => `<div><dt>${esc(r.t)}</dt><dd>${esc(c.cmp[r.k])}</dd></div>`).join('')}</dl>
+      <a class="btn btn--light" href="${MG.href('compare')}">Сравнить системы</a></div>
+    <div class="cq-oth">${MG.others(c).map(o => `<a href="${MG.href('col', o.slug)}"><div class="mg-ph">${img(o.photos[0])}</div>
+      <span><b>${esc(o.name)}</b><small>${esc(o.cmp.need)}</small></span></a>`).join('')}</div>
+  </div>
+</div></section>
+
+<section class="sec c-cta"><div class="wrap">
+  <h2>${esc(M.cta.title)}</h2><p>${esc(M.cta.lead)}</p>
+  <button type="button" class="btn btn--light" data-call="${esc(M.name)}: ${esc(c.name)}">${esc(M.cta.btn)}</button>
+</div></section>`;
+MG.stack(); MG.reveal(); MG.switcher(); MG.gallery();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

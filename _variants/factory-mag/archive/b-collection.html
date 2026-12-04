@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B · Коллекция — Rimadesio — концепт</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/factory-mag/mag.css">
+<style>
+/* B · РАЗВОРОТЫ — уровень «Коллекция»: разворот-обложка, разворот с тезисами и фото, детали, место среди систем */
+.b-big{font-family:var(--display);font-weight:500;font-size:clamp(64px,9vw,150px);line-height:.8;color:var(--sand)}
+.bq-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:calc(100dvh - var(--hh));background:var(--mist)}
+.bq-hero__t{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(24px,3vw,48px) var(--gutter) clamp(32px,4vw,56px)}
+.bq-hero .mg-h1pre{color:var(--graphite)}
+.bq-hero .mg-name{font-size:clamp(48px,6vw,110px);margin-top:4px}
+.bq-hero .mg-h1{margin-top:28px}
+.bq-hero .lead{color:var(--slate);margin-top:20px;max-width:40ch}
+.bq-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.bq-hero__ph{position:relative}
+.bq-hero__ph .mg-ph{position:absolute;inset:0;border-radius:0}
+@media (max-width:980px){.bq-hero{grid-template-columns:1fr;min-height:0}.bq-hero__ph{aspect-ratio:4/3}}
+
+.bq-sp{background:var(--white)}
+.bq-sp .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,96px)}
+.bq-sp__t{position:sticky;top:calc(var(--hh) + 88px);align-self:start}
+.bq-sp__t h2{font-size:clamp(28px,3vw,44px);margin-top:16px}
+.bq-sp__t .mg-body{margin-top:20px;font-size:16px}
+.bq-sp .mg-specs>div{padding-top:16px;border-top:1px solid var(--line)}
+.bq-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.bq-grid figure:nth-child(1){grid-column:1/7}.bq-grid figure:nth-child(1) .mg-ph{aspect-ratio:16/10}
+.bq-grid figure:nth-child(2){grid-column:1/4}.bq-grid figure:nth-child(3){grid-column:4/7;margin-top:96px}
+.bq-grid figure:nth-child(2) .mg-ph,.bq-grid figure:nth-child(3) .mg-ph{aspect-ratio:4/5}
+.bq-grid figure:nth-child(4){grid-column:2/7}.bq-grid figure:nth-child(4) .mg-ph{aspect-ratio:16/10}
+.bq-grid figure:nth-child(n+5){grid-column:span 2}.bq-grid figure:nth-child(n+5) .mg-ph{aspect-ratio:1}
+@media (max-width:980px){.bq-sp .wrap{grid-template-columns:1fr}.bq-sp__t{position:static}.bq-grid figure:nth-child(3){margin-top:48px}}
+
+.bq-place{background:var(--sand)}
+.bq-place__head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.bq-place h2{font-size:clamp(28px,3vw,44px)}
+.bq-place__row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,96px);margin-top:40px}
+.bq-place dl{border-top:1px solid rgba(33,33,33,.22)}
+.bq-place dl>div{padding:16px 0;border-bottom:1px solid rgba(33,33,33,.22)}
+.bq-place dt{font-family:var(--display);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.bq-place dd{margin-top:6px;font-size:15px;line-height:1.55;color:var(--ink-soft)}
+.bq-oth{list-style:none;display:grid;gap:12px}
+.bq-oth a{display:grid;grid-template-columns:96px 1fr auto;gap:20px;align-items:center;padding:12px;background:rgba(255,255,255,.55);border-radius:var(--r-lg);transition:background .25s}
+.bq-oth a:hover{background:#fff}
+.bq-oth .mg-ph{aspect-ratio:1}
+.bq-oth b{display:block;font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:20px}
+.bq-oth span{font-size:13px;color:var(--ink-soft)}
+.bq-oth .mg-num{font-size:12px}
+@media (max-width:980px){.bq-place__row{grid-template-columns:1fr}}
+
+.b-cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+</style>
+</head>
+<body class="mag" data-page="kitchen" data-root="">
+<div id="hdr"></div>
+<main id="page"></main>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="_variants/factory-mag/rimadesio.js"></script>
+<script src="_variants/factory-mag/rimadesio-levels.js"></script>
+<script src="_variants/factory-mag/mag.js"></script>
+<script>
+const { M, esc, img, ph } = MG;
+const c = MG.lv.col, ci = M.collections.indexOf(c);
+const n = i => String(i + 1).padStart(2, '0');
+const shot = k => `<figure class="reveal">${ph(c, k)}<figcaption class="mg-cap">${esc(c.photos[k].alt)}</figcaption></figure>`;
+document.getElementById('page').innerHTML = `
+<section class="bq-hero">
+  <div class="bq-hero__t">
+    ${MG.crumbs()}
+    <div>
+      <span class="b-big">${n(ci)}</span>
+      ${MG.h1('Гардеробная', c.name, 'mg-name')}
+      <p class="lead">${esc(c.short)}</p>
+      <div class="bq-acts">
+        <button type="button" class="btn" data-call="${esc(M.name)}: ${esc(c.name)}">${esc(M.cta.btn)}</button>
+        <button type="button" class="btn btn--line" style="color:var(--ink);border-color:var(--line)" data-gallery="${c.slug}">Все фото · ${c.photos.length}</button>
+      </div>
+    </div>
+  </div>
+  <div class="bq-hero__ph"><div class="mg-ph">${img(c.photos[0], { eager: 1 })}</div></div>
+</section>
+${MG.sub()}
+
+<section class="sec bq-sp"><div class="wrap">
+  <div class="bq-sp__t">
+    <p class="mg-kicker">${esc(c.kind)}</p>
+    <h2>${esc(c.h2)}</h2>
+    <p class="mg-body">${esc(c.lead)}</p>
+    <dl class="mg-specs">${c.specs.map(s => `<div><dt>${esc(s.k)}</dt><dd>${esc(s.v)}</dd></div>`).join('')}</dl>
+  </div>
+  <div class="bq-grid">${[1, 2, 3, 4, 5, 6, 7].filter(k => c.photos[k]).map(shot).join('')}</div>
+</div></section>
+
+<section class="sec bq-place"><div class="wrap">
+  <div class="bq-place__head"><div><p class="mg-kicker">Среди систем ${esc(M.name)}</p><h2 style="margin-top:16px">${esc(c.name)} в сравнении</h2></div>
+    <a class="btn" href="${MG.href('compare')}">Сравнить системы</a></div>
+  <div class="bq-place__row">
+    <dl>${M.compareRows.filter(r => r.k !== 'marks').map(r => `<div><dt>${esc(r.t)}</dt><dd>${esc(c.cmp[r.k])}</dd></div>`).join('')}</dl>
+    <ol class="bq-oth">${MG.others(c).map(o => `<li><a href="${MG.href('col', o.slug)}"><div class="mg-ph">${img(o.photos[0])}</div>
+      <div><b>${esc(o.name)}</b><span>${esc(o.cmp.need)}</span></div><span class="mg-num">${n(M.collections.indexOf(o))}</span></a></li>`).join('')}</ol>
+  </div>
+</div></section>
+
+<section class="sec sec--tight b-cta"><div class="wrap">
+  <div><h2>${esc(M.cta.title)}</h2><p class="lead" style="margin-top:8px">${esc(M.cta.lead)}</p></div>
+  <button type="button" class="btn" data-call="${esc(M.name)}: ${esc(c.name)}">${esc(M.cta.btn)}</button>
+</div></section>`;
+MG.reveal(); MG.switcher(); MG.gallery();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

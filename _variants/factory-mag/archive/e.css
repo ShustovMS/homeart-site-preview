@@ -1,0 +1,78 @@
+
+/* E · ЛУКБУК — общее для трёх уровней (фабрика, сравнение, коллекция). ЭКСПЕРИМЕНТ (_variants).
+   E · ЛУКБУК (вертикальный): каждая коллекция — отдельная «страница»: большое фото до края экрана и текст с воздухом.
+   Листается обычной прокруткой вниз, сторона фото чередуется. */
+body.e{background:var(--ink)}
+.e-ink{background:var(--ink);color:#e7e6e6}.e-soft{background:var(--ink-soft);color:#e7e6e6}
+.e-ink .mg-kicker,.e-soft .mg-kicker,.e-sp .mg-kicker{color:var(--sand)}
+.e-ink .mg-body,.e-soft .mg-body,.e-sp .mg-body{color:#bdb9b1}
+
+.e-cover{position:relative;min-height:100dvh;color:#fff;display:flex;align-items:flex-end;isolation:isolate}
+.e-cover .mg-ph{position:absolute;inset:0;border-radius:0;z-index:-2}
+.e-cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(33,33,33,.4),rgba(33,33,33,0) 34%,rgba(33,33,33,.2) 60%,rgba(33,33,33,.85))}
+.e-cover__t{padding:0 var(--gutter) clamp(40px,8vh,96px)}
+.e-cover .mg-mast{font-size:clamp(64px,13vw,220px);margin-top:12px}
+.e-cover p{font-weight:300;font-size:clamp(17px,1.5vw,22px);max-width:40ch;margin-top:20px;color:#f3f2f0}
+.e-cover .mg-kicker{color:var(--linen)}
+
+/* разворот коллекции — отдельная «страница» лукбука: одно большое фото до края экрана и текст с воздухом.
+   Стороны чередуются, между коллекциями — большой отступ, без миниатюр (решение Михаила 30.11.2026). */
+.e-sp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:clamp(40px,6vw,112px);
+  padding:clamp(96px,16vh,200px) var(--gutter) clamp(96px,16vh,200px) 0}
+.e-sp--r{grid-template-columns:minmax(0,5fr) minmax(0,7fr);padding:clamp(96px,16vh,200px) 0 clamp(96px,16vh,200px) var(--gutter)}
+.e-sp--r .e-sp__p{order:2}
+/* у каждой коллекции свой цвет из палитры бренда: тёмные и светлые чередуются */
+.t-sand{background:var(--sand)}.t-linen{background:var(--linen)}.t-ink{background:var(--ink)}.t-soft{background:var(--ink-soft)}.t-mist{background:var(--mist)}
+.e-sp__p{position:relative;height:min(80vh,820px);min-height:420px;overflow:hidden}
+.e-sp__p .mg-ph{position:absolute;inset:0;border-radius:0;background:var(--ink-soft)}  /* тёмная подложка — шапка над фото остаётся тёмной */
+.e-sp__t{display:flex;flex-direction:column;gap:20px;max-width:50ch}
+.e-sp .mg-name{color:#fff;font-size:clamp(48px,5.4vw,96px)}
+.e-sp.is-light .mg-name,.e-sp.is-light h3{color:var(--ink)}
+.e-sp.is-light .mg-kicker{color:var(--graphite)}
+.e-sp.is-light .mg-body{color:var(--slate)}
+.e-sp h3{font-family:var(--sans);font-weight:300;text-transform:none;letter-spacing:0;color:#e7e6e6;font-size:clamp(19px,1.6vw,24px);line-height:1.35}
+.e-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+/* характеристики коллекции — тезисами, с тонкой линией сверху (как в B) */
+.e-sp .mg-specs{grid-template-columns:1fr;gap:14px;margin-top:4px}
+.e-sp .mg-specs>div{padding-top:14px;border-top:1px solid rgba(231,230,230,.14)}
+.e-sp .mg-specs dt{color:var(--sand)}.e-sp .mg-specs dd{color:#bdb9b1;font-size:13.5px;line-height:1.55}
+.e-sp.is-light .mg-specs>div{border-top-color:var(--line)}
+.e-sp.is-light .mg-specs dt{color:var(--ink)}.e-sp.is-light .mg-specs dd{color:var(--slate)}
+/* фото «проявляется» при появлении разворота */
+.e-sp .e-sp__p img{transform:scale(1.08);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.e-sp.is-in .e-sp__p img{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.e-sp .e-sp__p img{transform:none;transition:none}}
+
+@media (max-width:980px){
+  .e-sp,.e-sp--r{grid-template-columns:1fr;gap:32px;padding:64px 0 72px}
+  .e-sp--r .e-sp__p{order:0}
+  .e-sp__p{height:auto;min-height:0;aspect-ratio:4/5}
+  .e-sp__t{padding:0 var(--gutter)}
+}
+
+.e-end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(100dvh,900px)}
+.e-end .mg-ph{border-radius:0;height:100%}
+.e-end__t{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:clamp(48px,6vw,104px) var(--gutter)}
+.e-end .mg-stand,.e-end h2{color:var(--ink)}
+.e-end h2{margin-top:24px}
+.e-end .mg-kicker{color:var(--graphite)}.e-end .mg-body{color:var(--slate)}
+.e-end .btn{align-self:start}
+@media (max-width:980px){.e-end{grid-template-columns:1fr}.e-end .mg-ph{aspect-ratio:4/3;height:auto}}
+
+/* уровни: меню фабрики, крошки, кнопки на светлых и тёмных цветах */
+.e .mg-sub{--mg-sub-bg:rgba(33,33,33,.9);--mg-sub-fg:#fff;--mg-sub-on:var(--ink);--mg-sub-line:rgba(255,255,255,.1)}
+.e-cover .mg-crumbs{position:absolute;top:calc(var(--hh) + 20px);left:var(--gutter);color:#fff}
+.e-cover .mg-h1pre{color:var(--linen)}
+.e-sp .e-acts .link{color:#fff}.e-sp.is-light .e-acts .link{color:var(--ink)}
+/* плитки коллекций в их цвете: выбор системы и «другие коллекции» */
+.e-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.e-tile{display:flex;flex-direction:column;color:#e7e6e6;min-height:100%}
+.e-tile.is-light{color:var(--ink)}
+.e-tile .mg-ph{border-radius:0;aspect-ratio:4/5;background:var(--ink-soft)}
+.e-tile__t{display:grid;gap:12px;padding:clamp(20px,2.4vw,36px);flex:1;align-content:start}
+.e-tile__t span{font-weight:300;font-size:clamp(17px,1.4vw,21px);line-height:1.35}
+.e-tile__t b{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(24px,2.4vw,40px);line-height:1;margin-top:auto;padding-top:16px}
+.e-tile img{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.e-tile:hover img{transform:scale(1.04)}
+@media (max-width:980px){.e-tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.e-tiles{grid-template-columns:1fr}.e-tile .mg-ph{aspect-ratio:16/10}}

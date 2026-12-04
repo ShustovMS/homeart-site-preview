@@ -1,0 +1,74 @@
+/* C · ЧЁРНЫЙ НОМЕР — общее для трёх уровней (фабрика, сравнение, коллекция). ЭКСПЕРИМЕНТ (_variants). */
+body.c{background:var(--ink);color:#e7e6e6}
+.c .mg-kicker{color:var(--sand)}
+.c .mg-body{color:#bdb9b1}
+
+.c .mg-sub{--mg-sub-bg:rgba(33,33,33,.9);--mg-sub-fg:#fff;--mg-sub-on:var(--ink);--mg-sub-line:rgba(255,255,255,.1)}
+.c{--sub:58px}
+.c .mg-cmp{--mg-fg:#fff;--mg-mute:#a6a29a;--mg-line:rgba(231,230,230,.14);--mg-pick:rgba(193,187,175,.14);--mg-bg:var(--ink)}
+.c .mg-cmp thead .mg-kicker{color:var(--sand)}
+.c .mg-faq{--mg-line:rgba(231,230,230,.14);--mg-mute:#a6a29a;color:#fff}
+.c .mg-crumbs{color:#e7e6e6}
+.c .link{color:#fff}
+/* Стопка: карточка сначала целиком встаёт по центру экрана и стоит, пока её читают (отступ --dwell),
+   и только потом следующая наезжает на неё. Накрытые карточки уезжают чуть вверх и уменьшаются —
+   над текущей видны только тонкие края стопки, а текущая всегда остаётся по центру и в полный размер. */
+.c-stack{position:relative;--dwell:55vh;--gap:32px}
+.c-card{position:sticky;top:calc(var(--hh) + var(--sub) + var(--gap));height:calc(100dvh - var(--hh) - var(--sub) - 2 * var(--gap));margin-bottom:var(--dwell)}
+.c-card:last-child{margin-bottom:calc(var(--dwell) * .5)}
+.c-card__in{height:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--ink-soft);border-radius:var(--r-lg);overflow:hidden;
+  transform-origin:50% 0;will-change:transform;box-shadow:0 -24px 60px rgba(0,0,0,.35)}
+.c-card:nth-child(even) .c-card__in{background:#2a2a2a}
+.c-card .mg-ph{border-radius:0;height:100%}
+.c-card__t{padding:clamp(28px,3.6vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:0;overflow:hidden}
+.c-card__top{display:flex;justify-content:space-between;align-items:baseline}
+.c-card__top .mg-num{font-size:13px;color:var(--sand)}
+.c-card .mg-name{color:#fff;font-size:clamp(40px,4.4vw,76px)}
+.c-card h3{font-family:var(--sans);font-weight:300;text-transform:none;letter-spacing:0;color:#e7e6e6;font-size:clamp(18px,1.4vw,21px);line-height:1.35;margin-top:14px}
+.c-card .mg-body{margin-top:12px;font-size:14px;line-height:1.6}
+/* характеристики коллекции — тезисами, с тонкой линией сверху (как в B) */
+.c-card .mg-specs{grid-template-columns:1fr;gap:12px;margin-top:0}
+.c-card .mg-specs>div{padding-top:12px;border-top:1px solid rgba(231,230,230,.12)}
+.c-card .mg-specs dt{color:#fff}
+.c-card .mg-specs dd{color:#a6a29a;font-size:13px;line-height:1.5;margin-top:4px}
+.c-card .btn{align-self:start}
+@media (max-height:700px){.c-card .mg-specs{display:none}}
+@media (max-width:980px){
+  .c-card{position:relative;top:auto;height:auto;margin-bottom:24px}
+  .c-card__in{grid-template-columns:1fr;transform:none!important}
+  .c-card .mg-ph{aspect-ratio:4/3;height:auto}
+}
+
+.c-det h2{color:#fff;margin-bottom:40px}
+.c-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.c-bento a{display:block}
+.c-bento .mg-ph{background:var(--ink-soft)}
+.c-bento a:nth-child(1){grid-column:1/8;grid-row:span 2}
+.c-bento a:nth-child(1) .mg-ph{aspect-ratio:auto;height:calc(100% - 44px)}
+.c-bento a:nth-child(2),.c-bento a:nth-child(3){grid-column:8/13}
+.c-bento a:nth-child(2) .mg-ph,.c-bento a:nth-child(3) .mg-ph{aspect-ratio:16/10}
+.c-bento a:nth-child(4){grid-column:1/6}.c-bento a:nth-child(5){grid-column:6/13}
+.c-bento a:nth-child(4) .mg-ph,.c-bento a:nth-child(5) .mg-ph{aspect-ratio:16/9}
+.c-bento .mg-cap{color:#a6a29a;min-height:34px}
+.c-bento .mg-cap b{color:#fff;font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin-right:8px}
+@media (max-width:760px){.c-bento a:nth-child(n){grid-column:1/-1;grid-row:auto}.c-bento a:nth-child(1) .mg-ph{height:auto;aspect-ratio:4/3}}
+
+.c-cta .wrap{display:grid;justify-items:center;text-align:center;gap:20px}
+.c-cta h2{color:#fff;font-size:clamp(28px,3.4vw,52px)}
+.c-cta p{color:#a6a29a}
+
+/* обложка: название поверх фото (решение 30.11.2026) */
+.c-hero{position:relative;min-height:100dvh;padding-top:calc(var(--hh) + 16px);display:flex;flex-direction:column}
+/* название намеренно лежит поверх фото: нижняя половина букв — на снимке (решение 30.11.2026) */
+.c-hero .mg-mast{font-size:var(--mast,17.2vw);line-height:.78;color:#fff;text-align:center;white-space:nowrap;margin:0 auto;position:relative;z-index:3;
+  text-shadow:0 2px 40px rgba(0,0,0,.25)}
+.c-hero__ph{position:relative;z-index:1;margin-top:-6.6vw;flex:1;min-height:340px;width:100%}
+.c-hero__ph .mg-ph{position:absolute;inset:0 var(--gutter);border-radius:var(--r-lg);background:var(--ink-soft)}
+.c-hero__ph .mg-ph::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(33,33,33,.55) 0,rgba(33,33,33,0) 28%)}
+.c-hero__row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-top:28px;padding-bottom:clamp(28px,4vh,48px)}
+.c-hero__row p{font-weight:300;font-size:clamp(17px,1.4vw,21px);line-height:1.5;max-width:44ch;color:#e7e6e6}
+
+.c-hero .mg-crumbs{padding:0 var(--gutter) 28px}
+.c-hero .mg-h1{text-align:center}
+.c-hero .mg-h1pre{color:var(--sand);margin-bottom:1.4em}

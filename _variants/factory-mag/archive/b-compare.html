@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B · Сравнение — Rimadesio — концепт</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/factory-mag/mag.css">
+<style>
+/* B · РАЗВОРОТЫ — уровень «Сравнение коллекций»: разворот «текст + мозаика», нумерованный выбор, таблица с номерами */
+.bc-hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);min-height:calc(100dvh - var(--hh));background:var(--mist)}
+.bc-hero__t{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(24px,3vw,48px) var(--gutter) clamp(32px,4vw,56px)}
+.bc-hero .mg-name{font-size:clamp(36px,4.2vw,72px);max-width:13ch}
+.bc-hero .mg-h1pre{color:var(--graphite)}
+.bc-hero .lead{color:var(--slate);max-width:52ch}
+.bc-mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px}
+.bc-mosaic a{position:relative;display:block;overflow:hidden}
+.bc-mosaic .mg-ph{position:absolute;inset:0;border-radius:0}
+.bc-mosaic span{position:absolute;left:16px;bottom:14px;color:#fff;font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(16px,1.4vw,22px);text-shadow:0 1px 16px rgba(0,0,0,.4)}
+.bc-mosaic a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,33,33,0) 55%,rgba(33,33,33,.55))}
+.bc-mosaic span{z-index:1}
+@media (max-width:980px){.bc-hero{grid-template-columns:1fr;min-height:0}.bc-mosaic{aspect-ratio:1}}
+
+.b-big{font-family:var(--display);font-weight:500;font-size:clamp(56px,6vw,104px);line-height:.8;color:var(--sand)}
+.bc-pick{background:var(--white)}
+.bc-pick h2,.bc-tab h2,.bc-faq h2{font-size:clamp(28px,3vw,44px)}
+.bc-pick ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin-top:48px}
+.bc-pick a{display:grid;gap:16px;padding-top:20px;border-top:1px solid var(--ink)}
+.bc-pick p{font-weight:300;font-size:clamp(18px,1.6vw,24px);line-height:1.35}
+.bc-pick b{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:13px;letter-spacing:.18em;border-bottom:1px solid currentColor;justify-self:start;padding-bottom:4px}
+.bc-pick a:hover .b-big{color:var(--ink)}
+.bc-pick .b-big{transition:color .3s var(--ease)}
+@media (max-width:980px){.bc-pick ol{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.bc-pick ol{grid-template-columns:1fr}}
+
+.bc-tab{background:var(--white);padding-top:0}
+.bc-tab .mg-cmp{margin-top:40px}
+.bc-tab .mg-cmp thead .mg-ph{aspect-ratio:4/5}
+.bc-tab .mg-cmp thead th{counter-increment:col}
+.bc-tab .mg-cmp thead th a::before{content:"0" counter(col);font-family:var(--display);font-weight:500;font-size:44px;line-height:.8;color:var(--sand);order:2}
+.bc-tab .mg-cmp thead th .mg-ph{order:1}.bc-tab .mg-cmp thead th .mg-kicker{order:3}.bc-tab .mg-cmp thead th b{order:4}
+.bc-tab .mg-cmp thead tr{counter-reset:col}
+
+.bc-faq{background:var(--sand)}
+.bc-faq .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,120px)}
+.bc-faq .mg-faq{--mg-line:rgba(33,33,33,.22);--mg-mute:var(--ink-soft)}
+.bc-faq__note{margin-top:24px;color:var(--ink-soft);max-width:40ch;line-height:1.6}
+@media (max-width:980px){.bc-faq .wrap{grid-template-columns:1fr}}
+
+.b-cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+</style>
+</head>
+<body class="mag" data-page="kitchen" data-root="">
+<div id="hdr"></div>
+<main id="page"></main>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="_variants/factory-mag/rimadesio.js"></script>
+<script src="_variants/factory-mag/rimadesio-levels.js"></script>
+<script src="_variants/factory-mag/mag.js"></script>
+<script>
+const { M, esc, img } = MG;
+const C = M.collections;
+const n = i => String(i + 1).padStart(2, '0');
+const HERO = [2, 4, 0, 0];
+document.getElementById('page').innerHTML = `
+<section class="bc-hero">
+  <div class="bc-hero__t">
+    <div>${MG.crumbs()}<div style="margin-top:48px">${MG.h1('Сравнение коллекций ' + M.name, M.seo.compare.h1, 'mg-name')}</div></div>
+    <p class="lead">${esc(M.compareIntro)}</p>
+  </div>
+  <div class="bc-mosaic">${C.map((c, i) => `<a href="${MG.href('col', c.slug)}"><div class="mg-ph">${img(c.photos[HERO[i]], { eager: 1 })}</div><span>${n(i)} ${esc(c.name)}</span></a>`).join('')}</div>
+</section>
+${MG.sub()}
+
+<section class="sec bc-pick"><div class="wrap">
+  <p class="mg-kicker">С чего начать</p><h2 style="margin-top:16px">Что Вам нужно</h2>
+  <ol>${C.map((c, i) => `<li><a href="${MG.href('col', c.slug)}" data-pick="${c.slug}"><span class="b-big">${n(i)}</span>
+    <p>${esc(c.cmp.need)}</p><b>${esc(c.name)}</b></a></li>`).join('')}</ol>
+</div></section>
+
+<section class="sec bc-tab" id="table"><div class="wrap">
+  <h2>Сравнение систем</h2>
+  ${MG.matrix()}
+</div></section>
+
+<section class="sec bc-faq"><div class="wrap">
+  <div><h2>Частые вопросы</h2><p class="bc-faq__note">${esc(M.combine)}</p></div>
+  ${MG.faq()}
+</div></section>
+
+<section class="sec sec--tight b-cta"><div class="wrap">
+  <div><h2>${esc(M.cta.title)}</h2><p class="lead" style="margin-top:8px">${esc(M.cta.lead)}</p></div>
+  <button type="button" class="btn" data-call="${esc(M.name)}: сравнение систем хранения">${esc(M.cta.btn)}</button>
+</div></section>`;
+MG.pick(); MG.reveal(); MG.switcher(); MG.gallery();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>
