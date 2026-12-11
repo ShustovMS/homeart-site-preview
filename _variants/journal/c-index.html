@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Журнал HOMEART · вариант C «Стопка журналов»</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/journal/c.css">
+</head>
+<body data-page="journal" data-root="" class="jc">
+<div id="hdr"></div>
+<main>
+  <div class="wrap jc-head">
+    <h1>Журнал</h1>
+    <div>
+      <p>Каждое событие HOMEART — отдельный номер: вечера с фабриками, встречи HOMEART Academy, новые экспозиции шоурума.</p>
+      <span class="jc-k">Листайте номера</span>
+    </div>
+  </div>
+
+  <section class="jc-shelf" id="shelf">
+    <div class="jc-shelf__stage" id="stage"><div class="jc-track" id="track"></div></div>
+    <div class="jc-bar" aria-hidden="true"><i id="bar"></i></div>
+  </section>
+
+  <section class="jc-arch">
+    <div class="wrap">
+      <div class="jc-arch__h"><h2>Архив</h2><p>Номера 2023–2024. Наведите на корешок, чтобы увидеть обложку.</p></div>
+      <div class="jc-spines" id="spines"></div>
+    </div>
+  </section>
+
+  <section class="sec jr-band" style="background:var(--ink)"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap">
+    <div>
+      <div class="eyebrow eyebrow--light">HOMEART Academy</div>
+      <h2 style="margin-top:14px">Следующий номер начинается с приглашения в боте</h2>
+    </div>
+    <a class="btn btn--light" href="https://t.me/homeart_interior_bot?start=site" target="_blank" rel="noopener">Открыть бот</a>
+  </div></section>
+</main>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="_variants/journal/proto-data.js"></script>
+<script>
+(function () {
+  const J = window.JR, R = window.JR_RUB, url = s => s.live ? '_variants/journal/c-article.html' : '#';
+  const mon = d => d.replace(/^\d+ /, '');
+  window.jcCover = (s, eager) => `<a class="jc-cov" href="${url(s)}">
+    <div class="jc-cov__in"><img src="${s.port}" alt=""${eager ? '' : ' loading="lazy"'}>
+      <div class="jc-mast"><div class="jc-mast__row"><img src="assets/logo/homeart-mark-white.png" alt="HOMEART"><span class="jc-k">${mon(s.d)}</span></div><b>Журнал</b></div>
+      <div></div>
+      <div class="jc-cov__lines"><span class="jc-k">${R[s.rub]} · ${s.d}</span><strong>${s.short || s.t}</strong></div>
+    </div></a>`;
+  document.getElementById('track').innerHTML = J.slice(0, 5).map((s, i) => window.jcCover(s, i < 3)).join('');
+
+  // корешки: цвета только из палитры бренда
+  const C = [['var(--sand)', 0], ['var(--graphite)', 1], ['var(--linen)', 0], ['var(--slate)', 1], ['var(--white)', 0], ['var(--sand-deep)', 1], ['var(--mist)', 0]];
+  const H = [100, 94, 98, 90, 100, 96, 92];
+  document.getElementById('spines').innerHTML = J.slice(5).map((s, i) => { const [c, d] = C[i % C.length];
+    return `<a class="jc-sp${d ? ' d' : ''}" href="${url(s)}" style="--c:${c};--h:${H[i % H.length]}%" aria-label="${s.t.replace(/&amp;/g, '&')}, ${s.d}">
+      <img src="${s.port}" alt="" loading="lazy">
+      <span class="jc-sp__t"><b>${s.t}</b></span><span class="jc-sp__y">${s.date.slice(2, 4)}</span>
+      <span class="jc-sp__c"><span class="jc-k" style="color:var(--linen)">${R[s.rub]} · ${s.d}</span><strong>${s.t}</strong></span></a>`; }).join('');
+
+  // полка едет вбок при прокрутке страницы (компьютер, без «уменьшения движения»)
+  const shelf = document.getElementById('shelf'), track = document.getElementById('track'), bar = document.getElementById('bar');
+  const mq = matchMedia('(min-width:981px) and (prefers-reduced-motion:no-preference)');
+  let travel = 0, raf = 0;
+  const measure = () => {
+    shelf.classList.toggle('is-pin', mq.matches);
+    track.style.transform = '';
+    if (!mq.matches) return;
+    travel = Math.max(0, track.scrollWidth - innerWidth);
+    shelf.style.setProperty('--shelf-h', `calc(100svh + ${travel}px)`);
+    render();
+  };
+  const render = () => {
+    raf = 0; if (!mq.matches) return;
+    const p = Math.min(1, Math.max(0, (scrollY - shelf.offsetTop) / (travel || 1)));
+    track.style.transform = `translate3d(${-p * travel}px,0,0)`;
+    bar.style.transform = `scaleX(${p})`;
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(render); }, { passive: true });
+  addEventListener('resize', measure); mq.addEventListener('change', measure);
+  addEventListener('load', measure); document.fonts && document.fonts.ready.then(measure); measure();
+})();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

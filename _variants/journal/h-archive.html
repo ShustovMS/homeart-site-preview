@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Фотоархив · журнал HOMEART</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/journal/journal.css?v=1796832088">
+<link rel="stylesheet" href="_variants/journal/a.css?v=1796832088">
+<link rel="stylesheet" href="_variants/journal/t.css?v=1796832088">
+<link rel="stylesheet" href="_variants/journal/h.css?v=1796832088">
+</head>
+<body class="t-dark" data-page="journal" data-root="">
+<div id="hdr"></div>
+<!-- Фотоархив мероприятия с Тильды: без текста — название, дата, место и фото. Одна страница на все, ?id=<мероприятие> -->
+<main id="m"></main>
+<section class="sec sec--ink jr-band"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap">
+  <div>
+    <div class="eyebrow eyebrow--light">HOMEART Academy</div>
+    <h2 style="margin-top:14px">Хотите на следующую встречу?</h2>
+    <p>Анонсы и приглашения — в Telegram-боте HOMEART Academy.</p>
+  </div>
+  <a class="btn btn--light" href="https://t.me/homeart_interior_bot?start=site" target="_blank" rel="noopener">Открыть бот</a>
+</div></section>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="_variants/journal/archive-data.js?v=1796832088"></script>
+<script src="_variants/journal/proto-data.js?v=1796832088"></script>
+<script>
+(function () {
+  const A = window.JR.filter(s => s.rub === 'archive'), q = new URLSearchParams(location.search).get('id');
+  const k = Math.max(0, A.findIndex(s => s.id === q)), e = A[k];
+  const wide = e.hero || e.ph.find(p => p[1] > p[2]) || e.ph[0];
+  const alt = `Фотоархив: ${e.t}, ${e.d}`;
+  document.title = `${e.t} · фотоархив · журнал HOMEART`;
+  document.getElementById('m').innerHTML = `
+  <article data-gal="${e.t}">
+    <header class="ja-hero" data-hdr-over>
+      <img src="${wide[0]}" alt="${alt}" fetchpriority="high" style="object-position:center 35%">
+      <div class="wrap" style="padding-top:calc(var(--hh,72px) + 20px)">
+        <div class="ja-issue ja-k"><a href="_variants/journal/h-index.html">Журнал HOMEART</a><span>Фотоархив · ${e.d}</span></div>
+      </div>
+      <div></div>
+      <div class="wrap"><h1><span class="big">${e.t}</span></h1></div>
+    </header>
+    <div class="wrap jxa">
+      <div class="jxa__bar">
+        <div><p class="t-hk">Фотоархив мероприятия</p><p>${e.d}${e.place ? ' · ' + e.place : ''}</p></div>
+        <button type="button" class="btn btn--line" data-gal-open>Смотреть на весь экран</button>
+      </div>
+      <div class="jg">${e.ph.map(([src, w, h]) => `<button type="button" data-cap="" style="--r:${(w / h).toFixed(3)}"><img src="${src}" alt="${alt}" loading="lazy" width="${w}" height="${h}"></button>`).join('')}</div>
+    </div>
+  </article>
+  <div class="wrap h-more">
+    <div class="h-more__h"><h2>Ещё в фотоархиве</h2><a class="link" href="_variants/journal/h-index.html">Весь журнал</a></div>
+    <div class="h-grid">${[1, 2, 3, 4].map(n => A[(k + n) % A.length]).map(s => window.hCover(s, s.href)).join('')}</div>
+  </div>`;
+})();
+</script>
+<script src="_variants/journal/journal.js?v=1796832088"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

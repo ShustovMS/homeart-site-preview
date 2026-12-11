@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Журнал HOMEART · вариант B «Разворот»</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/journal/b.css">
+</head>
+<body data-page="journal" data-root="" class="jb">
+<div id="hdr"></div>
+<main class="wrap">
+  <header class="jb-plate">
+    <div class="jb-plate__row">
+      <span class="jb-k">Декабрь 2026</span>
+      <img src="assets/logo/homeart-mark-black.png" alt="HOMEART" style="height:12px;width:auto;align-self:center">
+      <span class="jb-k">Москва, 3-я Фрунзенская, 1</span>
+    </div>
+    <h1>Журнал</h1>
+    <nav class="jb-plate__nav" aria-label="Рубрики" id="rubs">
+      <button type="button" class="on" data-r="all" aria-pressed="true">Все</button>
+      <button type="button" data-r="event" aria-pressed="false">События</button>
+      <button type="button" data-r="academy" aria-pressed="false">Academy</button>
+    </nav>
+  </header>
+
+  <section class="jb-front">
+    <a class="jb-lead" id="lead" href="#"></a>
+    <aside class="jb-rail"><h3>Коротко</h3><div id="rail"></div></aside>
+  </section>
+
+  <section class="jb-cols" id="cols"></section>
+
+  <section class="jb-ar">
+    <div class="jb-ar__h"><h2>Из архива</h2><span class="jb-k">2023–2024</span></div>
+    <div class="jb-ar__list" id="ar"></div>
+  </section>
+</main>
+<section class="sec sec--ink jr-band"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap">
+  <div>
+    <div class="eyebrow eyebrow--light">HOMEART Academy</div>
+    <h2 style="margin-top:14px">Анонсы следующих встреч — в Telegram-боте</h2>
+  </div>
+  <a class="btn btn--light" href="https://t.me/homeart_interior_bot?start=site" target="_blank" rel="noopener">Открыть бот</a>
+</div></section>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="_variants/journal/proto-data.js"></script>
+<script>
+(function () {
+  const J = window.JR, R = window.JR_RUB, url = s => s.live ? '_variants/journal/b-article.html' : '#';
+  const meta = s => `<span class="jb-k">${R[s.rub]} · ${s.d}</span>`;
+  const s0 = J[0], lead = document.getElementById('lead');
+  lead.href = url(s0); lead.dataset.rub = s0.rub;
+  lead.innerHTML = `<div class="jpic"><img src="${s0.img}" alt="" fetchpriority="high"></div>
+    <div class="jb-lead__b"><div>${meta(s0)}<h2 style="margin-top:12px">${s0.short}</h2></div>
+    <div><p>${s0.lead} После показа разговоры продолжились в залах шоурума.</p><span class="link">Читать</span></div></div>`;
+  document.getElementById('rail').innerHTML = J.slice(1, 5).map(s =>
+    `<a class="jb-brief" href="${url(s)}" data-rub="${s.rub}"><div>${meta(s)}<b>${s.t}</b></div><div class="jpic"><img src="${s.img}" alt="" loading="lazy"></div></a>`).join('');
+  document.getElementById('cols').innerHTML = J.slice(5, 8).map(s =>
+    `<a class="jb-col" href="${url(s)}" data-rub="${s.rub}"><div class="jpic"><img src="${s.port}" alt="" loading="lazy"></div>${meta(s)}<b>${s.t}</b><p>${s.lead}</p></a>`).join('');
+  document.getElementById('ar').innerHTML = J.slice(8).map(s =>
+    `<a href="${url(s)}" data-rub="${s.rub}">${meta(s)}<b>${s.t}</b></a>`).join('');
+  const rubs = document.getElementById('rubs');
+  rubs.addEventListener('click', e => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    rubs.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    document.querySelectorAll('main [data-rub]').forEach(c => { c.hidden = b.dataset.r !== 'all' && c.dataset.rub !== b.dataset.r; });
+  });
+})();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

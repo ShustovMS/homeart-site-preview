@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palazzo Molteni в HOMEART · вариант A «Обложка»</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/journal/journal.css">
+<link rel="stylesheet" href="_variants/journal/a.css">
+</head>
+<body data-page="journal" data-root="">
+<div id="hdr"></div>
+<main>
+<article>
+  <header class="ja-hero" data-hdr-over>
+    <img src="img/journal/molteni-cover-project/cover.jpg" alt="Показ выпуска The Cover Project о Palazzo Molteni в шоуруме HOMEART" fetchpriority="high">
+    <div class="wrap" style="padding-top:calc(var(--hh,76px) + 6px)">
+      <div class="ja-issue ja-k"><a href="_variants/journal/a-index.html">Журнал HOMEART</a><span>Событие · 24 ноября 2026</span></div>
+    </div>
+    <div></div>
+    <div class="wrap">
+      <h1><span class="big">Palazzo Molteni в HOMEART</span><span class="deck">вечер с Molteni&amp;C и The Cover Project</span></h1>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <dl class="ja-credits">
+      <div><dt>Когда</dt><dd>24 ноября 2026</dd></div>
+      <div><dt>Где</dt><dd>Шоурум HOMEART, Москва, 3-я Фрунзенская, 1</dd></div>
+      <div><dt>Партнёры</dt><dd><a href="molteni/index.html">Molteni&amp;C</a>, The Cover Project</dd></div>
+      <div><dt>Фильм</dt><dd>Специальный выпуск The Cover Project о Palazzo Molteni</dd></div>
+    </dl>
+
+    <div class="ja-body">
+      <p class="ja-lead">24 ноября дизайнеры и архитекторы собрались в шоуруме HOMEART на 3-й Фрунзенской, чтобы вместе посмотреть специальный выпуск The Cover Project о Palazzo Molteni — новом доме Molteni&amp;C в Милане.</p>
+      <p class="ja-drop">Palazzo Molteni занимает историческое палаццо XIX века в центре Милана. Винсент Ван Дуйсен собрал здесь на семи этажах и более чем 3000 м² архитектуру, искусство и предметы дизайна разных периодов, и в выпуске звучит вопрос, может ли пространство бренда стать настоящим домом коллекционера. О палаццо в фильме говорят архитекторы <a href="projects/designers/babayants-architects/index.html">Артём Бабаянц</a>, Ведран Бркич и <a href="projects/designers/mila-uzikova/index.html">Мила Узикова</a>, и все трое были среди гостей вечера.</p>
+      <blockquote class="ja-quote">
+        <p>Может ли пространство бренда стать настоящим домом коллекционера?</p>
+        <footer><span class="ja-k">Вопрос выпуска The Cover Project</span></footer>
+      </blockquote>
+      <p>Перед показом представители <a href="molteni/index.html">Molteni&amp;C</a> подробно рассказали о концепции палаццо и о том, как бренд показывает через пространство своё наследие и сегодняшнюю философию.</p>
+      <p>После фильма разговоры продолжились в залах шоурума, за игристым и закусками. Музыку весь вечер подбирал диджей.</p>
+    </div>
+  </div>
+
+  <!-- фотоотчёт развороты: полоса, пара, тройка -->
+  <section class="ja-ph" id="photos" data-gal="Вечер Molteni&amp;C и The Cover Project"></section>
+</article>
+
+<a class="ja-next" id="next" href="#"></a>
+
+<section class="sec sec--ink jr-band"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap">
+  <div>
+    <div class="eyebrow eyebrow--light">HOMEART Academy</div>
+    <h2 style="margin-top:14px">Хотите на следующую встречу?</h2>
+    <p>Анонсы и приглашения — в Telegram-боте HOMEART Academy.</p>
+  </div>
+  <div class="btns">
+    <a class="btn btn--light" href="https://t.me/homeart_interior_bot?start=site" target="_blank" rel="noopener">Открыть бот</a>
+    <button type="button" class="btn btn--ghost-light" data-call="Журнал: вечер Molteni&amp;C и The Cover Project">Обсудить проект</button>
+  </div>
+</div></section>
+</main>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="_variants/journal/proto-data.js"></script>
+<script>
+(function () {
+  const P = window.JR_PH, S = window.jrShot, ph = n => P.find(p => p.src.includes('/' + n + '.jpg'));
+  const full = n => `<div class="ja-full">${S(ph(n))}</div>`;
+  document.getElementById('photos').innerHTML = `
+    ${full('screening')}
+    <div class="wrap ja-cap"><span>${ph('screening').alt}</span><button type="button" class="btn btn--line" data-gal-open>Все фото</button></div>
+    <div class="wrap ja-pair">${S(ph('sparkling'), 'p')}${S(ph('film'), 'l')}</div>
+    <div class="wrap">${S(ph('guests-watching'), '', true).replace('<button', '<button style="aspect-ratio:21/9"')}</div>
+    <div class="wrap ja-trio">${S(ph('snacks'))}${S(ph('bar'))}${S(ph('molteni-flowers'))}</div>
+    ${full('group')}
+    <div class="wrap ja-pair ja-pair--r">${S(ph('conversation'), 'l')}${S(ph('book'), 'p')}</div>
+    <div class="wrap ja-pair ja-pair--eq">${S(ph('guests'), 'l')}${S(ph('showroom'), 'l')}</div>
+    ${full('evening')}`;
+  const nx = window.JR[1];
+  document.getElementById('next').innerHTML = `<img src="${nx.img}" alt="" loading="lazy">
+    <div class="wrap"><span class="ja-k">Следующий материал · ${window.JR_RUB[nx.rub]} · ${nx.d}</span><b>${nx.t}</b></div>`;
+})();
+</script>
+<script src="_variants/journal/journal.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

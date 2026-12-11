@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Журнал HOMEART · варианты шапки</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/journal/h.css?v=1796832088">
+<link rel="stylesheet" href="_variants/journal/t.css?v=1796832088">
+<script src="data/data.js"></script>
+<script src="_variants/journal/proto-data.js?v=1796832088"></script>
+</head>
+<body data-page="journal" data-root="">
+<div id="hdr"></div>
+<div id="top"></div>
+<main class="wrap">
+  <nav class="h-nav" aria-label="Рубрики" id="rubs">
+    <button type="button" class="on" data-r="all" aria-pressed="true">Все</button>
+    <button type="button" data-r="event" aria-pressed="false">События</button>
+    <button type="button" data-r="academy" aria-pressed="false">Academy</button>
+  </nav>
+  <section class="h-grid" id="grid" aria-label="Статьи"></section>
+</main>
+<section class="sec sec--ink jr-band"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap">
+  <div>
+    <div class="eyebrow eyebrow--light">HOMEART Academy</div>
+    <h2 style="margin-top:14px">Анонсы следующих встреч — в Telegram-боте</h2>
+  </div>
+  <a class="btn btn--light" href="https://t.me/homeart_interior_bot?start=site" target="_blank" rel="noopener">Открыть бот</a>
+</div></section>
+<nav class="t-sw" aria-label="Варианты шапки">
+  <a href="_variants/journal/h-top.html?top=1">1<span> · Обложка</span></a>
+  <a href="_variants/journal/h-top.html?top=2">2<span> · Номер в руках</span></a>
+  <a href="_variants/journal/h-top.html?top=3">3<span> · Тиснение</span></a>
+  <a href="_variants/journal/h-top.html?top=4">4<span> · Тиснение, чёрный</span></a>
+</nav>
+<div id="ftr"></div>
+<script>
+(function () {
+  const J = window.JR, R = window.JR_RUB, ART = '_variants/journal/h-article.html';
+  const url = s => s.live ? ART : '#';
+  const M = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  const mon = s => M[+s.date.slice(5, 7) - 1] + ' ' + s.date.slice(0, 4);
+  const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const lead = J[0], v = new URLSearchParams(location.search).get('top') || '1';
+  document.querySelectorAll('.t-sw a').forEach(a => a.classList.toggle('on', a.href.endsWith('top=' + v)));
+
+  const T = {
+    /* 1 · обложка номера: люди с фото стоят перед названием, как на обложке глянца */
+    1: `<section class="t1" data-hdr-over>
+      <img class="t1__bg" src="img/journal/molteni-cover-project/group.jpg" alt="Гости вечера Molteni&amp;C и The Cover Project в шоуруме HOMEART" fetchpriority="high">
+      <div class="t1__row"><div class="wrap t-hk"><span>${mon(lead)}</span><span>События · Academy · Фабрики-партнёры</span></div></div>
+      <h1 class="t1__mast t-fit" data-fit="92"><span>Журнал</span></h1>
+      <img class="t1__cut" src="img/journal/molteni-cover-project/group-cut.webp" alt="" aria-hidden="true">
+      <div class="t1__shade"></div><div class="t1__glare"></div>
+      <div class="t1__low"><div class="wrap">
+        <a class="t1__main" href="${ART}">
+          <span class="t-hk" style="color:var(--sand)">Главная тема · ${R[lead.rub]} · ${lead.d}</span>
+          <b>${lead.short}</b><p>${lead.lead}</p>
+          <span class="t1__go t-hk">Читать статью ${arrow}</span>
+        </a>
+        <nav class="t1__lines" aria-label="Также в журнале">
+          ${J.slice(1, 4).map(s => `<a href="${url(s)}"><span>${s.date.slice(2, 4)}/${s.date.slice(5, 7)}</span><small class="t-hk">${R[s.rub]}</small><b>${s.t}</b></a>`).join('')}
+        </nav>
+      </div></div>
+    </section>`,
+
+    /* 2 · номер в руках: стопка глянцевых номеров + оглавление, номер наклоняется за курсором */
+    2: `<section class="t2" data-hdr-over><div class="wrap">
+      <div class="t2__copy">
+        <div class="t2__head">
+          <div class="t2__top t-hk"><img src="assets/logo/homeart-mark-white.png" alt="HOMEART"><span>Москва, 3-я Фрунзенская, 1</span></div>
+          <h1 class="t-fit" data-fit="100"><span>Журнал</span></h1>
+          <p class="t2__sub t-hk"><span>События</span><span>HOMEART Academy</span><span>Фабрики-партнёры</span></p>
+        </div>
+        <nav class="t2__toc" id="toc" aria-label="В этом номере"><span class="t-hk">В этом номере</span>
+          ${J.slice(0, 4).map((s, i) => `<a href="${url(s)}" data-i="${i}"${i ? '' : ' class="on"'}><i>0${i + 1}</i><b>${s.short || s.t}</b><small>${R[s.rub]} · ${mon(s)}</small></a>`).join('')}
+        </nav>
+      </div>
+      <div class="t2__stage"><div class="t2__stack" id="stack">
+        ${J.slice(0, 4).map((s, i) => window.hCover(s, url(s)).replace('class="h-cov ', `data-k="${i}" class="h-cov `)).join('')}
+      </div></div>
+    </div></section>`,
+
+    /* 3 · тиснение: название выдавлено в бумаге, свет падает от курсора, по буквам идёт полоса фольги */
+    3: `<header class="wrap t3"><div class="t3__paper" id="paper">
+      <div class="t3__row t-hk"><span>${mon(lead)}</span><img src="assets/logo/homeart-mark-black.png" alt="HOMEART"><span>Москва, 3-я Фрунзенская, 1</span></div>
+      <h1 class="t-fit" data-fit="100" data-t="Журнал"><span>Журнал</span></h1>
+      <p class="t3__foot t-hk"><span>События</span><span>HOMEART Academy</span><span>Фабрики-партнёры</span></p>
+    </div></header>`
+,
+
+    /* 4 · тиснение на чёрном: белая фольга, как логотип; вся страница чёрная */
+    4: `<header class="wrap t4"><div class="t4__board" id="paper">
+      <div class="t4__row t-hk"><span>${window.jrIssue()}</span><img src="assets/logo/homeart-mark-white.png" alt="HOMEART"><span>Москва, 3-я Фрунзенская, 1</span></div>
+      <h1 class="t-fit" data-fit="100" data-t="Журнал"><span>Журнал</span></h1>
+    </div></header>`
+  };
+  document.getElementById('top').innerHTML = T[v] || T[1];
+  if (v === '4') document.body.classList.add('t-dark');
+
+  /* название по ширине блока: размер шрифта в cqw/% от ширины, пересчитывать не нужно */
+  const fit = () => document.querySelectorAll('[data-fit]').forEach(h => {
+    const sp = h.firstElementChild, box = h.clientWidth || h.parentElement.clientWidth;
+    h.style.fontSize = '100px';
+    const w = sp.getBoundingClientRect().width;
+    h.style.fontSize = (100 * box * (+h.dataset.fit / 100) / w) + 'px';
+  });
+  fit(); document.fonts && document.fonts.ready.then(fit);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fit, 80); });
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1: блик глянца за курсором */
+  const t1 = document.querySelector('.t1');
+  if (t1 && !still) t1.addEventListener('pointermove', e => {
+    const r = t1.getBoundingClientRect();
+    t1.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100) + '%');
+    t1.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+
+  /* 2: оглавление переключает верхний номер; номер наклоняется за курсором; без наведения листается сам */
+  const stack = document.getElementById('stack'), toc = document.getElementById('toc');
+  if (stack) {
+    const covs = [...stack.children], links = [...toc.querySelectorAll('a')];
+    let cur = 0, auto;
+    const show = n => {
+      cur = n;
+      covs.forEach((c, i) => c.dataset.k = (i - n + covs.length) % covs.length);
+      links.forEach((a, i) => a.classList.toggle('on', i === n));
+    };
+    const play = () => { if (!still) auto = setInterval(() => show((cur + 1) % covs.length), 4200); };
+    links.forEach((a, i) => { a.addEventListener('mouseenter', () => show(i)); a.addEventListener('focus', () => show(i)); });
+    const sec = document.querySelector('.t2');
+    sec.addEventListener('mouseenter', () => clearInterval(auto));
+    sec.addEventListener('mouseleave', () => { play(); stack.style.setProperty('--ry', '0deg'); stack.style.setProperty('--rx', '0deg'); });
+    if (!still) stack.addEventListener('pointermove', e => {
+      const r = stack.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      const top = covs.find(c => c.dataset.k === '0');
+      top.style.setProperty('--ry', ((x - .5) * 16) + 'deg'); top.style.setProperty('--rx', ((.5 - y) * 12) + 'deg');
+      top.style.setProperty('--gx', (x * 100) + '%'); top.style.setProperty('--gy', (y * 100) + '%');
+    });
+    stack.addEventListener('pointerleave', () => covs.forEach(c => { c.style.removeProperty('--ry'); c.style.removeProperty('--rx'); }));
+    play();
+  }
+
+  /* 3: свет от курсора — тени тиснения поворачиваются */
+  const paper = document.getElementById('paper');
+  if (paper && !still) {
+    const h = paper.querySelector('h1');
+    addEventListener('pointermove', e => {
+      const r = h.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      const l = Math.hypot(dx, dy) || 1;
+      h.style.setProperty('--lx', (dx / l).toFixed(3)); h.style.setProperty('--ly', (dy / l).toFixed(3));
+      h.style.setProperty('--ang', (Math.atan2(dy, dx) * 180 / Math.PI + 90).toFixed(1) + 'deg');
+    });
+  }
+
+  /* плитки — как на утверждённой странице */
+  document.getElementById('grid').innerHTML = J.map((s, i) => window.hCover(s, url(s), i === 0 ? 'h-cov--big' : '')).join('');
+  const rubs = document.getElementById('rubs');
+  rubs.addEventListener('click', e => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    rubs.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    document.querySelectorAll('#grid .h-cov').forEach(c => { c.hidden = b.dataset.r !== 'all' && c.dataset.rub !== b.dataset.r; });
+  });
+})();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>
