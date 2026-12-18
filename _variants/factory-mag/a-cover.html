@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A · Обложка — Rimadesio — концепт</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/factory-mag/mag.css">
+<style>
+/* A · ОБЛОЖКА: первый экран как обложка журнала, ниже — вступление, карусель коллекций, разворот о фабрике */
+.a-hero{position:relative;min-height:100dvh;display:grid;align-items:end;color:#fff;background:var(--ink);isolation:isolate}
+.a-hero__img{position:absolute;inset:0;z-index:-2}
+.a-hero__img img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.06);animation:a-zoom 2.4s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes a-zoom{to{transform:scale(1)}}
+.a-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(33,33,33,.42) 0%,rgba(33,33,33,0) 30%,rgba(33,33,33,.1) 52%,rgba(33,33,33,.82) 100%)}
+.a-hero__in{width:100%;padding-bottom:clamp(32px,6vh,72px);padding-top:calc(var(--hh) + 32px)}
+.a-hero .mg-crumbs{position:absolute;top:calc(var(--hh) + 20px);color:#fff}
+.a-hero .mg-h1pre{color:var(--linen)}
+.a-hero .mg-mast{font-size:clamp(64px,15.5vw,260px);margin:0 0 0 -.04em}
+.a-hero__row{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-top:28px;flex-wrap:wrap}
+.a-hero__row p{font-weight:300;font-size:clamp(17px,1.5vw,22px);line-height:1.45;max-width:38ch;color:#f3f2f0}
+.a-hero__cta{display:flex;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.a-hero__img img{animation:none;transform:none}}
+
+.a-intro{background:var(--white)}
+.a-intro__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,120px);align-items:start}
+.a-intro .mg-stand{max-width:none}
+.a-intro .mg-facts{grid-template-columns:1fr;gap:32px}
+.a-intro .mg-fact{padding-top:20px;border-top:1px solid var(--line)}
+.a-intro .mg-fact b{font-size:clamp(28px,2.6vw,40px)}
+@media (max-width:980px){.a-intro__grid{grid-template-columns:1fr}}
+
+.a-cols{background:var(--mist);padding-bottom:clamp(56px,7vw,104px)}
+.a-cols__head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.a-cols__head h2{font-size:clamp(28px,3vw,44px)}
+.a-card{display:block}
+.a-card .mg-ph{aspect-ratio:16/10}
+.a-card__b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;margin-top:20px;align-items:end}
+.a-card__b .mg-name{font-size:clamp(32px,3.4vw,56px)}
+.a-card__b p{grid-column:1/-1;color:var(--slate);font-size:15px;line-height:1.6;max-width:52ch}
+.a-card__go{font-family:var(--display);font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:4px;white-space:nowrap}
+.mg-railbar{color:var(--ink)}
+.a-all{margin-left:auto}
+
+/* блок «Какую систему выбрать» — ведёт на сравнение и на страницы коллекций */
+.a-pick{background:var(--white)}
+.a-pick__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,120px);align-items:start}
+.a-pick__list{list-style:none;border-top:1px solid var(--line)}
+.a-pick__list a{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .3s var(--ease)}
+.a-pick__list a:hover{padding-left:12px}
+.a-pick__list span{font-weight:300;font-size:clamp(17px,1.5vw,22px)}
+.a-pick__list b{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:13px;letter-spacing:.14em;white-space:nowrap}
+@media (max-width:980px){.a-pick__grid{grid-template-columns:1fr}}
+
+.a-hq{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:88vh;background:var(--ink);color:#e7e6e6}
+.a-hq .mg-ph{border-radius:0;height:100%;min-height:420px}
+.a-hq__t{padding:clamp(40px,6vw,104px) var(--gutter);display:flex;flex-direction:column;justify-content:center;gap:28px}
+.a-hq__t .mg-name{color:#fff;font-size:clamp(36px,4vw,64px)}
+.a-hq__t p{color:#bdb9b1;max-width:46ch;line-height:1.7}
+.a-hq__t .lead{color:#e7e6e6}
+@media (max-width:980px){.a-hq{grid-template-columns:1fr}.a-hq .mg-ph{min-height:0;aspect-ratio:4/3}}
+
+.a-cta{background:var(--sand);color:var(--ink)}
+.a-cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.a-cta h2{font-size:clamp(28px,3vw,44px)}
+.a-cta p{color:var(--slate);margin-top:10px}
+/* телефон: на обложке две кнопки в ряд («Обсудить проект» уже есть в шапке), факты — строками, заголовки блоков в столбик */
+@media (max-width:640px){
+  .a-hero{min-height:88svh}
+  .a-hero .mg-crumbs{font-size:11px;padding-right:var(--gutter)}
+  .a-hero .mg-mast{font-size:clamp(52px,17vw,80px)}
+  .a-hero__row{gap:20px;margin-top:16px}
+  .a-hero__row p{font-size:16px}
+  .a-hero__cta{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
+  .a-hero__cta .btn{padding:14px 8px;justify-content:center;font-size:10.5px;letter-spacing:.12em;white-space:nowrap}
+  .a-hero__cta [data-call]{display:none}
+  .a-intro .mg-stand{font-size:20px}
+  .a-intro .mg-facts{gap:0}
+  .a-intro .mg-fact{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;padding:16px 0}
+  .a-intro .mg-fact b{font-size:20px}.a-intro .mg-fact span{margin-top:0}
+  .a-cols__head{flex-direction:column;align-items:start;gap:12px;margin-bottom:28px}
+  .a-hq__t{gap:20px}
+  .a-cta .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body class="mag" data-page="kitchen" data-root="">
+<div id="hdr"></div>
+<main id="page"></main>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="_variants/factory-mag/rimadesio.js"></script>
+<script src="_variants/factory-mag/rimadesio-levels.js"></script>
+<script src="_variants/factory-mag/mag.js"></script>
+<script>
+const { M, esc, img, ARROW } = MG;
+const C = M.collections;
+document.getElementById('page').innerHTML = `
+<section class="a-hero" data-hdr-over>
+  <div class="a-hero__img">${img(C[2].photos[4], { eager: 1 })}</div>
+  <div class="wrap a-hero__in">
+    ${MG.crumbs()}
+    ${MG.h1('Гардеробные', M.name)}
+    <div class="a-hero__row">
+      <p>Итальянские гардеробные и системы хранения из стекла и алюминия.</p>
+      <div class="a-hero__cta">
+        <a class="btn btn--light" href="#cols">Коллекции</a>
+        <a class="btn btn--ghost-light" href="${MG.href('compare')}">Сравнить системы</a>
+        <button type="button" class="btn btn--ghost-light" data-call="${esc(M.cta.call)}">${esc(M.cta.btn)}</button>
+      </div>
+    </div>
+  </div>
+</section>
+${MG.sub()}
+
+<section class="sec a-intro"><div class="wrap a-intro__grid">
+  <p class="mg-stand reveal">${esc(M.about)}</p>
+  <div class="mg-facts reveal">${M.facts.map(f => `<div class="mg-fact"><b>${esc(f.n)}</b><span>${esc(f.t)}</span></div>`).join('')}</div>
+</div></section>
+
+<section class="sec a-cols" id="cols">
+  <div class="wrap a-cols__head">
+    <h2>Коллекции</h2>
+    <a class="link" href="${MG.href('compare')}">Сравнить системы</a>
+  </div>
+  <div class="a-rail" data-rail>
+    <div class="mg-rail" aria-label="Коллекции ${esc(M.name)}">
+      ${C.map(c => `<a class="a-card" href="${MG.href('col', c.slug)}">
+        <div class="mg-ph">${img(c.photos[0])}</div>
+        <div class="a-card__b"><span class="mg-kicker">${esc(c.kind)}</span><span></span>
+          <h3 class="mg-name">${esc(c.name)}</h3><span class="a-card__go">Подробнее</span>
+          <p>${esc(c.short)}</p></div>
+      </a>`).join('')}
+    </div>
+    <div class="wrap"><div class="mg-railbar">
+      <div class="mg-prog"><i></i></div>
+      <div class="mg-nav" style="display:flex;gap:10px">
+        <button class="mg-arrow" data-prev aria-label="Предыдущая коллекция">${ARROW('l')}</button>
+        <button class="mg-arrow" data-next aria-label="Следующая коллекция">${ARROW('r')}</button>
+      </div>
+      <button type="button" class="btn btn--line btn--sm a-all" data-all aria-expanded="false" data-more="Все коллекции" data-less="Свернуть">Все коллекции</button>
+    </div></div>
+  </div>
+</section>
+
+<section class="sec a-pick"><div class="wrap a-pick__grid">
+  <div><p class="mg-kicker">Помощь с выбором</p><h2 style="margin-top:16px">Какую систему выбрать</h2>
+    <p class="mg-body" style="margin-top:16px">Системы отличаются устройством: стойки, стена, фасады или панели со светом. Сравните их по одинаковым параметрам.</p>
+    <a class="btn" style="margin-top:28px" href="${MG.href('compare')}">Открыть сравнение</a></div>
+  <ul class="a-pick__list">${C.map(c => `<li><a href="${MG.href('col', c.slug)}"><span>${esc(c.cmp.need)}</span><b>${esc(c.name)}</b></a></li>`).join('')}</ul>
+</div></section>
+
+<section class="a-hq">
+  <div class="mg-ph">${img(M.hq[1])}</div>
+  <div class="a-hq__t reveal">
+    <p class="mg-kicker" style="color:var(--sand)">О фабрике</p>
+    <h2 class="mg-name">Стекло и алюминий</h2>
+    <p class="lead">${esc(M.history)}</p>
+    <p>${esc(M.combine)}</p>
+  </div>
+</section>
+
+<section class="sec sec--tight a-cta"><div class="wrap">
+  <div><h2>${esc(M.cta.title)}</h2><p>${esc(M.cta.lead)}</p></div>
+  <button type="button" class="btn" data-call="${esc(M.cta.call)}">${esc(M.cta.btn)}</button>
+</div></section>`;
+MG.rail(document.querySelector('[data-rail]'));
+MG.reveal(); MG.switcher(); MG.gallery();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

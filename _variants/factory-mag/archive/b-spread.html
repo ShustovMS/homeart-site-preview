@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B · Развороты — Rimadesio — концепт</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/factory-mag/mag.css">
+<style>
+/* B · РАЗВОРОТЫ: каждая коллекция — свой журнальный разворот с разной вёрсткой */
+.b-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:calc(100dvh - var(--hh));background:var(--mist)}
+.b-hero__t{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(32px,5vw,80px) var(--gutter) clamp(32px,4vw,56px)}
+.b-hero .mg-mast{font-size:clamp(44px,5.2vw,96px);margin-top:20px}
+.b-hero__sub{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(18px,1.6vw,24px);margin-top:14px;color:var(--graphite)}
+.b-hero .mg-body{margin-top:28px;max-width:44ch}
+.b-hero .mg-facts{grid-template-columns:repeat(3,auto);justify-content:start;gap:32px}
+.b-hero .mg-fact b{font-size:clamp(18px,1.6vw,24px)}
+.b-hero .mg-fact span{font-size:12px;max-width:18ch}
+.b-hero__ph{position:relative}
+.b-hero__ph .mg-ph{position:absolute;inset:0;border-radius:0}
+@media (max-width:980px){.b-hero{grid-template-columns:1fr;min-height:0}.b-hero__ph{aspect-ratio:4/3}.b-hero .mg-facts{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:640px){.b-hero .mg-facts{grid-template-columns:1fr}}
+
+.b-toc{background:var(--white);padding:clamp(32px,4vw,56px) 0}
+.b-toc ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+.b-toc a{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}
+.b-toc .mg-ph{aspect-ratio:1}
+.b-toc b{display:block;font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:16px}
+.b-toc span{font-size:12px;color:var(--graphite-2)}
+.b-toc .mg-num{font-size:12px;color:var(--graphite-2)}
+@media (max-width:980px){.b-toc ol{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.b-toc ol{grid-template-columns:1fr}}
+
+.b-sp{padding:clamp(64px,9vw,144px) 0}
+.b-big{font-family:var(--display);font-weight:500;font-size:clamp(64px,9vw,150px);line-height:.8;color:var(--sand)}
+.b-txt .mg-kicker{display:block;margin:18px 0 10px}
+.b-txt h3{font-family:var(--sans);font-weight:300;font-size:clamp(20px,1.8vw,26px);text-transform:none;letter-spacing:0;line-height:1.3;margin-top:24px}
+.b-txt .mg-body{margin-top:14px}
+.b-txt .link{margin-top:0}
+.b-acts{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.b-sp3 .b-acts .link{color:#fff}
+.b-hero .mg-h1 .mg-mast{font-size:clamp(44px,5.2vw,96px)}
+.b-hero .mg-h1pre{color:var(--graphite)}
+/* блок выбора: ведёт на сравнение и на страницы коллекций */
+.b-pick{background:var(--mist)}
+.b-pick__head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.b-pick__head h2{font-size:clamp(28px,3vw,44px)}
+.b-pick__list{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.b-pick__list a{display:flex;flex-direction:column;gap:14px;height:100%;padding:24px;background:var(--white);border-radius:var(--r-lg);transition:transform .3s var(--ease)}
+.b-pick__list a:hover{transform:translateY(-4px)}
+.b-pick__list .b-big{font-size:clamp(48px,5vw,80px)}
+.b-pick__list .mg-kicker{color:var(--slate);letter-spacing:.14em;line-height:1.5}
+.b-pick__list b{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(22px,2vw,30px);margin-top:auto}
+@media (max-width:980px){.b-pick__list{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.b-pick__list{grid-template-columns:1fr}}
+
+.b-sp1{background:var(--white)}
+.b-sp1 .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,96px);align-items:center}
+.b-sp1 .mg-ph{aspect-ratio:4/5}
+.b-sp1__pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.b-sp1__pair .mg-ph{aspect-ratio:1}
+
+.b-sp2{background:var(--mist);padding-top:0}
+.b-sp2__ph{height:min(88vh,860px)}
+.b-sp2__ph .mg-ph{height:100%;border-radius:0}
+.b-sp2__panel{position:relative;background:var(--white);width:min(640px,100%);padding:clamp(28px,4vw,56px);margin-top:-440px;margin-left:auto;border-radius:var(--r-lg)}
+.b-sp2__row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:16px;margin-top:48px;align-items:end}
+.b-sp2__row .mg-ph:nth-child(1){aspect-ratio:16/10}
+.b-sp2__row .mg-ph:nth-child(2){aspect-ratio:1}
+.b-sp2__row .mg-ph:nth-child(3){aspect-ratio:4/5}
+
+.b-sp3{background:var(--ink);color:#e7e6e6}
+.b-sp3 .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,96px)}
+.b-sp3 .b-txt{position:sticky;top:calc(var(--hh) + 32px);align-self:start}
+.b-sp3 .mg-name,.b-sp3 h3{color:#fff}
+.b-sp3 .mg-kicker{color:var(--sand)}
+.b-sp3 .mg-body,.b-sp3 .mg-specs dd{color:#bdb9b1}
+.b-sp3 .mg-specs dt{color:#fff}
+.b-sp3 .link{color:#fff}
+.b-sp3 .b-big{color:var(--slate)}
+.b-sp3__ph{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.b-sp3__ph .mg-ph:nth-child(1){grid-column:1/7;aspect-ratio:16/9}
+.b-sp3__ph .mg-ph:nth-child(2){grid-column:1/4;aspect-ratio:1}
+.b-sp3__ph .mg-ph:nth-child(3){grid-column:4/7;aspect-ratio:1;margin-top:96px}
+.b-sp3__ph .mg-ph:nth-child(4){grid-column:2/7;aspect-ratio:16/9}
+
+.b-sp4{background:var(--white)}
+.b-sp4__head{display:flex;align-items:end;gap:clamp(16px,3vw,48px);margin-bottom:40px}
+.b-sp4__head .mg-name{font-size:clamp(56px,10vw,170px);line-height:.82}
+.b-sp4__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.b-sp4__grid>.mg-ph:nth-child(1){grid-column:1/9;grid-row:1/3;aspect-ratio:auto;min-height:100%}
+.b-sp4__grid>.mg-ph:nth-child(2){grid-column:9/13;aspect-ratio:4/3}
+.b-sp4__grid>.mg-ph:nth-child(3){grid-column:9/13;aspect-ratio:4/3}
+.b-sp4__txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,96px);margin-top:48px}
+.b-sp4__txt h3{margin-top:0}
+
+@media (max-width:980px){
+  .b-sp1 .wrap,.b-sp3 .wrap,.b-sp4__txt{grid-template-columns:1fr}
+  .b-sp3 .b-txt{position:static}
+  .b-sp2__panel{margin:-120px 0 0}
+  .b-sp2__row{grid-template-columns:1fr 1fr}.b-sp2__row .mg-ph:nth-child(1){grid-column:1/-1}
+  .b-sp3__ph .mg-ph:nth-child(3){margin-top:48px}
+  .b-sp4__grid>.mg-ph:nth-child(1){grid-column:1/-1;grid-row:auto;aspect-ratio:16/10}
+  .b-sp4__grid>.mg-ph:nth-child(2),.b-sp4__grid>.mg-ph:nth-child(3){grid-column:span 6}
+}
+@media (max-width:640px){.b-sp2__ph{height:62vh}.b-sp2__panel{margin-top:-64px}.b-sp4__head{flex-direction:column;align-items:start;gap:8px}}
+
+.b-about{background:var(--sand)}
+.b-about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,120px);align-items:center}
+.b-about .mg-ph{aspect-ratio:16/10}
+.b-about .mg-stand{color:var(--ink)}
+.b-about .mg-body{color:var(--ink-soft);margin-top:24px}
+@media (max-width:980px){.b-about .wrap{grid-template-columns:1fr}}
+
+.b-cta{text-align:left}
+.b-cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+</style>
+</head>
+<body class="mag" data-page="kitchen" data-root="">
+<div id="hdr"></div>
+<main id="page"></main>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="_variants/factory-mag/rimadesio.js"></script>
+<script src="_variants/factory-mag/rimadesio-levels.js"></script>
+<script src="_variants/factory-mag/mag.js"></script>
+<script>
+const { M, esc, img, ph } = MG;
+const [Z, D, Cv, A] = M.collections;
+const n = i => String(i + 1).padStart(2, '0');
+const txt = (c, i, dark) => `<div class="b-txt reveal">
+  <div class="b-big">${n(i)}</div>
+  <span class="mg-kicker">${esc(c.kind)}</span>
+  <h2 class="mg-name">${esc(c.name)}</h2>
+  <h3>${esc(c.h2)}</h3>
+  <p class="mg-body">${esc(c.short)}</p>
+  <div class="b-acts"><a class="btn${dark ? ' btn--light' : ''}" href="${MG.href('col', c.slug)}">Подробнее о ${esc(c.name)}</a>
+    <a class="link" href="${MG.href('col', c.slug)}" data-gallery="${c.slug}">Фото · ${c.photos.length}</a></div>
+</div>`;
+
+document.getElementById('page').innerHTML = `
+<section class="b-hero">
+  <div class="b-hero__t">
+    <div>
+      ${MG.crumbs()}
+      <div style="margin-top:40px">${MG.h1('Гардеробные', M.name)}</div>
+      <p class="mg-body">${esc(M.lead)}</p>
+    </div>
+    <div class="mg-facts">${M.facts.map(f => `<div class="mg-fact"><b>${esc(f.n)}</b><span>${esc(f.t)}</span></div>`).join('')}</div>
+  </div>
+  <div class="b-hero__ph"><div class="mg-ph">${img(D.photos[0], { eager: 1 })}</div></div>
+</section>
+${MG.sub()}
+
+<nav class="b-toc" aria-label="Коллекции"><div class="wrap"><ol>
+  ${M.collections.map((c, i) => `<li><a href="#s-${c.slug}"><div class="mg-ph">${img(c.photos[0])}</div>
+    <div><span class="mg-num">${n(i)}</span><b>${esc(c.name)}</b><span>${esc(c.kind)}</span></div></a></li>`).join('')}
+</ol></div></nav>
+
+<section class="b-sp b-sp1" id="s-${Z.slug}"><div class="wrap">
+  <div class="reveal">
+    ${ph(Z, 2)}
+    <div class="b-sp1__pair">${ph(Z, 1)}${ph(Z, 5)}</div>
+  </div>
+  ${txt(Z, 0)}
+</div></section>
+
+<section class="b-sp b-sp2" id="s-${D.slug}">
+  <div class="b-sp2__ph">${ph(D, 4)}</div>
+  <div class="wrap">
+    <div class="b-sp2__panel">${txt(D, 1)}</div>
+    <div class="b-sp2__row reveal">
+      ${ph(D, 2)}${ph(D, 5)}${ph(D, 3)}
+    </div>
+  </div>
+</section>
+
+<section class="b-sp b-sp3" id="s-${Cv.slug}"><div class="wrap">
+  ${txt(Cv, 2, 1)}
+  <div class="b-sp3__ph">
+    ${ph(Cv, 0, 'reveal')}
+    ${ph(Cv, 6, 'reveal')}
+    ${ph(Cv, 5, 'reveal')}
+    ${ph(Cv, 2, 'reveal')}
+  </div>
+</div></section>
+
+<section class="b-sp b-sp4" id="s-${A.slug}"><div class="wrap">
+  <div class="b-sp4__head"><span class="b-big">${n(3)}</span><h2 class="mg-name">${esc(A.name)}</h2></div>
+  <div class="b-sp4__grid reveal">
+    ${ph(A, 0)}${ph(A, 1)}${ph(A, 6)}
+  </div>
+  <div class="b-sp4__txt b-txt reveal">
+    <div><span class="mg-kicker" style="margin-top:0">${esc(A.kind)}</span><h3>${esc(A.h2)}</h3></div>
+    <div><p class="mg-body" style="margin-top:0">${esc(A.short)}</p>
+      <div class="b-acts"><a class="btn" href="${MG.href('col', A.slug)}">Подробнее о ${esc(A.name)}</a>
+      <a class="link" href="${MG.href('col', A.slug)}" data-gallery="${A.slug}">Фото · ${A.photos.length}</a></div></div>
+  </div>
+</div></section>
+
+<section class="sec b-pick"><div class="wrap">
+  <div class="b-pick__head"><div><p class="mg-kicker">Помощь с выбором</p><h2 style="margin-top:16px">Какую систему выбрать</h2></div>
+    <a class="btn btn--line" href="${MG.href('compare')}">Сравнить системы</a></div>
+  <ol class="b-pick__list">${M.collections.map((c, i) => `<li><a href="${MG.href('col', c.slug)}"><span class="b-big">${n(i)}</span>
+    <span class="mg-kicker">${esc(c.cmp.need)}</span><b>${esc(c.name)}</b></a></li>`).join('')}</ol>
+</div></section>
+
+<section class="sec b-about"><div class="wrap">
+  <div class="mg-ph reveal">${img(M.hq[0])}</div>
+  <div class="reveal">
+    <p class="mg-stand">${esc(M.about)}</p>
+    <p class="mg-body">${esc(M.history)}</p>
+  </div>
+</div></section>
+
+<section class="sec sec--tight b-cta"><div class="wrap">
+  <div><h2>${esc(M.cta.title)}</h2><p class="lead" style="margin-top:8px">${esc(M.cta.lead)}</p></div>
+  <button type="button" class="btn" data-call="${esc(M.cta.call)}">${esc(M.cta.btn)}</button>
+</div></section>`;
+MG.reveal(); MG.switcher(); MG.gallery();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+.ag-nav, .ag-sections, .ag-actions, .ag-tags, .ag-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.ag-nav, .ag-switch {
+  justify-content: space-between;
+  padding-block: 16px;
+}
+.ag-nav {
+  border-bottom: 1px solid var(--line);
+}
+.ag-nav .crumbs {
+  margin: 0;
+  padding: 0;
+}
+.ag-sections { gap: 8px 24px; }
+.ag-hero { background: var(--ink); }
+.ag-hero > img { object-position: 50% 56%; }
+.ag-description { max-width: 46ch; }
+.ag-editorial-models {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.ag-feature {
+  grid-column: 1 / -1;
+  background: var(--white);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.ag-feature .split__img { aspect-ratio: 4 / 3; }
+.ag-feature img { object-position: center 70%; }
+.ag-feature__copy {
+  display: grid;
+  gap: 8px;
+  max-width: 40ch;
+  padding: 24px;
+}
+.ag-product .card__img { aspect-ratio: 1; }
+.ag-product .card__b {
+  display: grid;
+  gap: 8px;
+}
+.ag-product .card__b p:not(.eyebrow),
+.ag-feature__copy p:not(.eyebrow) { color: var(--graphite); }
+.ag-catalog-hero { padding-block: 32px 0; }
+.ag-catalog-hero .pagehead { padding: 0; margin: 0; }
+.ag-catalog-hero .split__img { aspect-ratio: 3 / 2; }
+.ag-catalog-hero .split__img img { object-position: 50% 47%; }
+.ag-catalog-hero .lead { margin-block: 16px 24px; }
+.ag-overview { align-items: start; }
+.ag-tags {
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ag-tags .chip { white-space: normal; }
+.ag-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.ag-contact p { margin-top: 16px; }
+.ag-switch a:focus-visible, .ag-sections a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+#about, #models, #assortment { scroll-margin-top: var(--hh); }
+
+@media (max-width: 760px) {
+  .ag-editorial-models { grid-template-columns: 1fr; }
+  .ag-editorial-models .ag-feature .split__img { aspect-ratio: 1; }
+  .ag-hero > img { object-position: 57% center; }
+}

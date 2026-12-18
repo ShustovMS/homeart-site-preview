@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C · Чёрный номер — Rimadesio — концепт</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/factory-mag/mag.css">
+<link rel="stylesheet" href="_variants/factory-mag/archive/c.css">
+<style>
+/* C · ЧЁРНЫЙ НОМЕР: вся страница графитовая; коллекции ложатся друг на друга, как страницы, при прокрутке */
+.c-card__acts{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.c-card .mg-body{font-size:15px}
+.c-pick__head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.c-pick h2{color:#fff}
+.c-pick__list{list-style:none;border-top:1px solid rgba(231,230,230,.14)}
+.c-pick__list a{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:24px 0;border-bottom:1px solid rgba(231,230,230,.14);transition:padding .3s var(--ease),color .3s}
+.c-pick__list a:hover{padding-left:12px;color:#fff}
+.c-pick__list span{font-weight:300;font-size:clamp(18px,1.8vw,28px)}
+.c-pick__list b{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(20px,2vw,32px);color:#fff;white-space:nowrap}
+.c-about{background:var(--ink-soft)}
+.c-about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,120px);align-items:center}
+.c-about .mg-ph{aspect-ratio:4/3}
+.c-about .mg-stand{color:#fff}
+.c-about .mg-body{margin-top:24px}
+@media (max-width:980px){.c-about .wrap{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body class="mag c" data-page="kitchen" data-root="">
+<div id="hdr"></div>
+<main id="page"></main>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="_variants/factory-mag/rimadesio.js"></script>
+<script src="_variants/factory-mag/rimadesio-levels.js"></script>
+<script src="_variants/factory-mag/mag.js"></script>
+<script>
+const { M, esc, img, ph } = MG;
+const C = M.collections;
+const n = i => String(i + 1).padStart(2, '0');
+const DET = [[0, 7], [3, 4], [2, 7], [1, 1], [0, 6]];   // [коллекция, фото] — детали
+document.getElementById('page').innerHTML = `
+<section class="c-hero" data-hdr-over>
+  ${MG.crumbs()}
+  ${MG.h1('Гардеробные', M.name)}
+  <div class="wrap c-hero__ph"><div class="mg-ph">${img(C[3].photos[0], { eager: 1 })}</div></div>
+  <div class="wrap c-hero__row">
+    <p>${esc(M.lead.split('. ')[0])}.</p>
+    <p class="mg-kicker">${esc(M.section)}</p>
+  </div>
+</section>
+${MG.sub()}
+
+<section class="c-stack wrap" aria-label="Коллекции">
+  ${C.map((c, i) => `<article class="c-card"><div class="c-card__in">
+    ${ph(c, 0)}
+    <div class="c-card__t">
+      <div>
+        <div class="c-card__top"><span class="mg-kicker">${esc(c.kind)}</span><span class="mg-num">${n(i)}</span></div>
+        <h2 class="mg-name" style="margin-top:18px">${esc(c.name)}</h2>
+        <h3>${esc(c.h2)}</h3>
+        <p class="mg-body">${esc(c.short)}</p>
+      </div>
+      <div class="c-card__acts"><a class="btn btn--light" href="${MG.href('col', c.slug)}">Подробнее о ${esc(c.name)}</a>
+        <a class="link" href="${MG.href('col', c.slug)}" data-gallery="${c.slug}">Фото · ${c.photos.length}</a></div>
+    </div>
+  </div></article>`).join('')}
+</section>
+
+<section class="sec c-pick"><div class="wrap">
+  <div class="c-pick__head"><h2>Какую систему выбрать</h2><a class="btn btn--light" href="${MG.href('compare')}">Сравнить системы</a></div>
+  <ul class="c-pick__list">${C.map(c => `<li><a href="${MG.href('col', c.slug)}"><span>${esc(c.cmp.need)}</span><b>${esc(c.name)}</b></a></li>`).join('')}</ul>
+</div></section>
+
+<section class="sec c-det"><div class="wrap">
+  <h2>Детали</h2>
+  <div class="c-bento">
+    ${DET.map(([ci, pi]) => { const c = C[ci], p = c.photos[pi]; return `<a class="reveal" href="${c.url}" data-gallery="${c.slug}" data-start="${pi}">
+      <div class="mg-ph">${img(p)}</div><p class="mg-cap"><b>${esc(c.name)}</b>${esc(p.alt.replace(/ ?Rimadesio ?/, ' '))}</p></a>`; }).join('')}
+  </div>
+</div></section>
+
+<section class="sec c-about"><div class="wrap">
+  <div class="mg-ph reveal">${img(M.hq[0])}</div>
+  <div class="reveal"><p class="mg-kicker">О фабрике</p><p class="mg-stand" style="margin-top:20px">${esc(M.history)}</p><p class="mg-body">${esc(M.combine)}</p></div>
+</div></section>
+
+<section class="sec c-cta"><div class="wrap">
+  <h2>${esc(M.cta.title)}</h2><p>${esc(M.cta.lead)}</p>
+  <button type="button" class="btn btn--light" data-call="${esc(M.cta.call)}">${esc(M.cta.btn)}</button>
+</div></section>`;
+
+MG.stack();
+MG.reveal(); MG.switcher(); MG.gallery();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

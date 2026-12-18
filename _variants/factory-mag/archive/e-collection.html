@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E · Коллекция — Rimadesio — концепт</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/factory-mag/mag.css">
+<link rel="stylesheet" href="_variants/factory-mag/archive/e.css">
+<style>
+/* E · ЛУКБУК — уровень «Коллекция»: вся страница в цвете коллекции; устройство и каждый тезис — отдельный разворот */
+.eq-lead{padding:clamp(80px,12vw,180px) var(--gutter);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,120px);align-items:start}
+.eq-lead h2{font-size:clamp(28px,3.4vw,52px);color:#fff;max-width:16ch}
+.eq-lead .mg-stand{color:#e7e6e6;max-width:none}
+.eq-lead.is-light h2,.eq-lead.is-light .mg-stand{color:var(--ink)}
+.eq-lead.is-light .mg-kicker{color:var(--graphite)}
+.eq-lead .mg-kicker{color:var(--sand);display:block;margin-bottom:16px}
+@media (max-width:980px){.eq-lead{grid-template-columns:1fr}}
+.e-sp .e-sp__t h2{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(32px,3.6vw,60px);line-height:1;color:#fff}
+.e-sp.is-light .e-sp__t h2{color:var(--ink)}
+.e-sp .e-sp__t .mg-body{font-size:clamp(16px,1.2vw,18px)}
+
+.eq-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.eq-shots .mg-ph{border-radius:0;aspect-ratio:1;background:var(--ink-soft)}
+@media (max-width:760px){.eq-shots{grid-template-columns:1fr 1fr}}
+
+.eq-place{padding:clamp(72px,10vw,144px) 0 0}
+.eq-place__head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding:0 var(--gutter);margin-bottom:40px}
+.eq-place h2{color:#fff;margin-top:16px}
+.eq-place dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px);padding:0 var(--gutter);margin-bottom:56px}
+.eq-place dl>div{padding-top:14px;border-top:1px solid rgba(231,230,230,.14)}
+.eq-place dt{font-family:var(--display);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand)}
+.eq-place dd{margin-top:8px;font-size:14px;line-height:1.55;color:#bdb9b1}
+.eq-place .e-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.eq-place .e-tile .mg-ph{aspect-ratio:16/10}
+@media (max-width:980px){.eq-place dl{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.eq-place dl,.eq-place .e-tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="mag e" data-page="kitchen" data-root="">
+<div id="hdr"></div>
+<main id="page"></main>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="_variants/factory-mag/rimadesio.js"></script>
+<script src="_variants/factory-mag/rimadesio-levels.js"></script>
+<script src="_variants/factory-mag/mag.js"></script>
+<script>
+const { M, esc, img, ph } = MG;
+const c = MG.lv.col;
+const LIGHT = ['t-sand', 't-linen', 't-mist'];
+const E_TONE = { zenit: 't-sand', 'dress-bold': 't-ink', cover: 't-linen', abacus: 't-soft' };
+// пара цветов коллекции: основной (как на странице фабрики) и соседний — развороты чередуются
+const PAIR = { 't-sand': 't-linen', 't-linen': 't-mist', 't-ink': 't-soft', 't-soft': 't-ink' };
+const T0 = E_TONE[c.slug], T1 = PAIR[T0];
+const L = t => LIGHT.includes(t) ? ' is-light' : '';
+const SP = (s, side, k, tone) => `<section class="e-sp ${tone}${L(tone)}${side === 'r' ? ' e-sp--r' : ''}" aria-label="${esc(s.k)}">
+  <div class="e-sp__p">${ph(c, k)}</div>
+  <div class="e-sp__t reveal"><span class="mg-kicker">${esc(c.name)}</span><h2>${esc(s.k)}</h2><p class="mg-body">${esc(s.v)}</p></div>
+</section>`;
+const shots = [5, 6, 7].filter(k => c.photos[k]);
+document.getElementById('page').innerHTML = `
+<section class="e-cover" data-hdr-over>
+  <div class="mg-ph">${img(c.photos[0], { eager: 1 })}</div>
+  ${MG.crumbs()}
+  <div class="e-cover__t">${MG.h1('Гардеробная', c.name)}<p>${esc(c.short)}</p>
+    <div class="e-acts" style="margin-top:28px"><button type="button" class="btn btn--light" data-call="${esc(M.name)}: ${esc(c.name)}">${esc(M.cta.btn)}</button>
+      <button type="button" class="btn btn--ghost-light" data-gallery="${c.slug}">Все фото · ${c.photos.length}</button></div></div>
+</section>
+${MG.sub()}
+
+<section class="eq-lead ${T0}${L(T0)}">
+  <div class="reveal"><span class="mg-kicker">${esc(c.kind)}</span><h2>${esc(c.h2)}</h2></div>
+  <p class="mg-stand reveal">${esc(c.lead)}</p>
+</section>
+${c.specs.map((s, i) => SP(s, i % 2 ? 'r' : 'l', [1, 2, 3][i], i % 2 ? T0 : T1)).join('')}
+
+<section class="eq-shots" aria-label="Детали ${esc(c.name)}">${shots.map(k => ph(c, k)).join('')}</section>
+
+<section class="eq-place e-ink">
+  <div class="eq-place__head"><div><p class="mg-kicker">Среди систем ${esc(M.name)}</p><h2>${esc(c.name)} в сравнении</h2></div>
+    <a class="btn btn--light" href="${MG.href('compare')}">Сравнить системы</a></div>
+  <dl>${M.compareRows.filter(r => r.k !== 'marks').map(r => `<div><dt>${esc(r.t)}</dt><dd>${esc(c.cmp[r.k])}</dd></div>`).join('')}</dl>
+  <div class="e-tiles">${MG.others(c).map(o => `<a class="e-tile ${E_TONE[o.slug]}${L(E_TONE[o.slug])}" href="${MG.href('col', o.slug)}">
+    <div class="mg-ph">${img(o.photos[0])}</div><div class="e-tile__t"><span>${esc(o.cmp.need)}</span><b>${esc(o.name)}</b></div></a>`).join('')}</div>
+</section>
+
+<section class="e-end t-mist">
+  <div class="mg-ph">${img(c.photos[4])}</div>
+  <div class="e-end__t reveal">
+    <h2>${esc(M.cta.title)}</h2><p class="mg-body">${esc(M.cta.lead)}</p>
+    <button type="button" class="btn" data-call="${esc(M.name)}: ${esc(c.name)}">${esc(M.cta.btn)}</button>
+  </div>
+</section>`;
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .25 });
+  document.querySelectorAll('.e-sp').forEach(s => io.observe(s));
+} else document.querySelectorAll('.e-sp').forEach(s => s.classList.add('is-in'));
+MG.reveal(); MG.switcher(); MG.gallery();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

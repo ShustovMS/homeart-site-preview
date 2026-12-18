@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Журнал HOMEART — события и новости шоурума</title>
+<meta name="description" content="Короткие новости HOMEART: встречи HOMEART Academy, события с фабриками-партнёрами, новинки шоурума на 3-й Фрунзенской.">
+<!-- на боевом: <link rel="canonical" href="https://homeart.pro/journal/"> + Blog/ItemList и BreadcrumbList в JSON-LD -->
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/journal/journal.css">
+</head>
+<body data-page="journal" data-root="">
+<div id="hdr"></div>
+<main>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Главная</a><span>/</span><span>Журнал</span></div>
+    <div class="pagehead jr-head">
+      <div>
+        <div class="eyebrow">HOMEART</div>
+        <h1 class="jr-title">Журнал</h1>
+        <p class="lead">События шоурума, встречи HOMEART Academy и новости фабрик — коротко и с фотографиями.</p>
+      </div>
+      <div class="jr-chips" data-chips role="group" aria-label="Рубрики">
+        <button type="button" class="chip on" data-r="all" aria-pressed="true">Все</button>
+        <button type="button" class="chip" data-r="event" aria-pressed="false">События</button>
+        <button type="button" class="chip" data-r="news" aria-pressed="false">Новости</button>
+      </div>
+    </div>
+
+    <!-- свежая статья — крупно -->
+    <a class="jr-feat" href="_variants/journal/molteni-cover-project.html" data-rub="event">
+      <div class="jr-ph"><span class="jr-tag">Фотоотчёт</span><img src="img/journal/molteni-cover-project/cover-card.jpg" alt="Показ выпуска The Cover Project о Palazzo Molteni в шоуруме HOMEART" fetchpriority="high"></div>
+      <div class="jr-feat__b">
+        <div class="jr-meta"><span>Событие</span><i></i><time datetime="2026-11-24">24 ноября 2026</time></div>
+        <h2 class="jr-title">Palazzo Molteni в HOMEART: вечер с Molteni&amp;C и The Cover Project</h2>
+        <p>Дизайнеры и архитекторы вместе посмотрели специальный выпуск The Cover Project о новом доме Molteni&amp;C в Милане.</p>
+        <span class="link">Читать</span>
+      </div>
+    </a>
+
+    <div class="jr-grid">
+      <a class="jr-card" href="_variants/journal/news.html" data-rub="news">
+        <div class="jr-ph"><img src="img/photo/showroom-lounge.jpg" alt="Экспозиция в шоуруме HOMEART" loading="lazy"></div>
+        <div class="jr-card__b">
+          <div class="jr-meta"><span>Новость</span><i></i><span>Дата</span><span class="jr-sample">образец</span></div>
+          <h2 class="jr-title">Заголовок новости в две строки</h2>
+          <p>Короткое описание: о чём новость, одной-двумя фразами. Карточка новости — баннер и короткий текст, без фотоотчёта.</p>
+        </div>
+      </a>
+      <a class="jr-card" href="_variants/journal/event.html" data-rub="event">
+        <div class="jr-ph"><span class="jr-tag">Фотоотчёт</span><img src="img/academy/vc/1a.jpg" alt="Встреча HOMEART Academy" loading="lazy"></div>
+        <div class="jr-card__b">
+          <div class="jr-meta"><span>Событие</span><i></i><span>Дата</span><span class="jr-sample">образец</span></div>
+          <h2 class="jr-title">Заголовок статьи о встрече</h2>
+          <p>Короткое описание: кто выступал и что было главным. У событий с фотоотчётом — метка на фото.</p>
+        </div>
+      </a>
+      <a class="jr-card" href="_variants/journal/news.html" data-rub="news">
+        <div class="jr-ph"><img src="img/photo/int-20.jpg" alt="Интерьер с мебелью итальянской фабрики" loading="lazy"></div>
+        <div class="jr-card__b">
+          <div class="jr-meta"><span>Новость</span><i></i><span>Дата</span><span class="jr-sample">образец</span></div>
+          <h2 class="jr-title">Новинка фабрики в шоуруме</h2>
+          <p>Короткое описание новости. Длинный текст обрезается на третьей строке, чтобы карточки стояли ровно.</p>
+        </div>
+      </a>
+      <a class="jr-card" href="_variants/journal/event.html" data-rub="event">
+        <div class="jr-ph"><span class="jr-tag">Фотоотчёт</span><img src="img/academy/vc/4a.jpg" alt="Гости встречи в шоуруме HOMEART" loading="lazy"></div>
+        <div class="jr-card__b">
+          <div class="jr-meta"><span>Событие</span><i></i><span>Дата</span><span class="jr-sample">образец</span></div>
+          <h2 class="jr-title">Заголовок статьи о мероприятии</h2>
+          <p>Короткое описание события.</p>
+        </div>
+      </a>
+      <a class="jr-card" href="_variants/journal/news.html" data-rub="news">
+        <div class="jr-ph"><img src="img/photo/int-12.jpg" alt="Интерьер с мебелью из шоурума HOMEART" loading="lazy"></div>
+        <div class="jr-card__b">
+          <div class="jr-meta"><span>Новость</span><i></i><span>Дата</span><span class="jr-sample">образец</span></div>
+          <h2 class="jr-title">Заголовок новости</h2>
+          <p>Короткое описание новости.</p>
+        </div>
+      </a>
+      <a class="jr-card" href="_variants/journal/event.html" data-rub="event">
+        <div class="jr-ph"><span class="jr-tag">Фотоотчёт</span><img src="img/photo/academy-04.jpg" alt="Лекция HOMEART Academy в шоуруме" loading="lazy"></div>
+        <div class="jr-card__b">
+          <div class="jr-meta"><span>Событие</span><i></i><span>Дата</span><span class="jr-sample">образец</span></div>
+          <h2 class="jr-title">Заголовок статьи о лекции</h2>
+          <p>Короткое описание события.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <section class="sec sec--ink jr-band" style="margin-top:clamp(56px,7vw,104px)"><div class="wrap">
+    <div>
+      <div class="eyebrow eyebrow--light">HOMEART Academy</div>
+      <h2 style="margin-top:14px">Анонсы следующих встреч — в Telegram-боте</h2>
+      <p>Приглашения на лекции, презентации фабрик и закрытые вечера в шоуруме.</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn--light" data-bot href="https://t.me/homeart_interior_bot?start=site" target="_blank" rel="noopener">Открыть бот</a>
+    </div>
+  </div></section>
+</main>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="_variants/journal/journal.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

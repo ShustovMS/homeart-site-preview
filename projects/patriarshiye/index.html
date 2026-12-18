@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Интерьер квартиры в доходном доме на Патриарших | HOMEART</title>
+<!-- og: описание и превью для мессенджеров — _build/og_meta.py -->
+<meta name="description" content="Проект реконструкции квартиры 200 м² в Москве. Илья и Светлана Хомяковы из QUATROBASE объединили гостиную, кухню и столовую на площади 100 м².">
+<meta property="og:site_name" content="HOMEART">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Интерьер квартиры в доходном доме на Патриарших | HOMEART">
+<meta property="og:description" content="Проект реконструкции квартиры 200 м² в Москве. Илья и Светлана Хомяковы из QUATROBASE объединили гостиную, кухню и столовую на площади 100 м².">
+<meta property="og:image" content="https://homeart.pro/img/projects/patriarshiye/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /og -->
+<link rel="stylesheet" href="assets/fonts.css?v=1794590659">
+<link rel="stylesheet" href="assets/site.css?v=1794590659">
+<link rel="stylesheet" href="assets/projects.css?v=1794590659">
+<link rel="canonical" href="https://homeart.pro/projects/patriarshiye/">
+<meta property="og:url" content="https://homeart.pro/projects/patriarshiye/">
+</head>
+<body data-source="project.html" data-record-id="patriarshiye" data-canonical="https://homeart.pro/projects/patriarshiye/" data-page="projects" data-root="">
+<div id="hdr"></div>
+<main id="main"><noscript><div class="wrap"><h1>Квартира на Патриарших в доходном доме начала XX века</h1><p>Проект реконструкции квартиры 200 м² в Москве. Илья и Светлана Хомяковы из QUATROBASE объединили гостиную, кухню и столовую на площади 100 м².</p><p>В квартире площадью 200 м² на Патриарших ровно половину пространства занимает гостиная, объединённая с кухней и столовой. Из её окон виден исторический центр Москвы. Проект реконструкции квартиры в доходном доме начала XX века разработали Илья и Светлана Хомяковы из бюро QUATROBASE.</p><p>По словам авторов, заказчики хотели, чтобы современный интерьер запоминался и при этом оставался спокойным. В гостиной на фоне светлых стен и фасадов кухни выделяются синий диван и янтарные настенные объекты.</p><h2>Гостиная 100 м² с двумя диванами</h2><p>В центре гостиной архитекторы поставили журнальные столики <a href="/factories/?q=Minotti">Minotti</a>. По обе стороны от них расположили диваны MisuraEmme и <a href="/factories/?q=Flexform">Flexform</a>. Для дивана MisuraEmme и кушетки Meridiani выбрали ткань Dedar.</p><p>У окон стоят кресла Poltrona Frau. В этой части гостиной есть и стеклянный столик Miniforms. Над зоной отдыха архитекторы собрали композицию из светильников Marset и Vibia.</p><h2>Рабочее место за диваном и обеденная зона</h2><p>За диваном устроили рабочее место со стулом Giorgetti. Рядом с высоким окном виден чёрный предмет Imperfetto Lab, по форме напоминающий камень.</p><p>На кухне работы Imperfetto Lab украсили стену. У круглого деревянного стола стоят стулья Massproductions, а у барной стойки — высокие стулья Verpan.</p><h2>Мастер-спальня и гостевая комната</h2><p>В мастер-спальне установили двери <a href="/storage/rimadesio/">Rimadesio</a>. У кровати поставили тумбы Lema и скамью Poltrona Frau. На одной из тумб — светильник Oluce, над кроватью — бра Catellani &amp; Smith. Для отдыха выбрали два кресла Molteni&amp;C.</p><p>В гостевой спальне разместили скамью Casala и бра Bover и Bert Frank. Над креслами подвесили светильник Artemide. Для прихожей выбрали бра Egoluce, для санузлов — сантехнику Nic и Antonio Lupi.</p></div></noscript></main>
+<div id="ftr"></div>
+<dialog class="plb" id="lb" aria-label="Фото проекта"><div class="plb__t" id="lbT"></div>
+  <button type="button" class="x" id="lbX" aria-label="Закрыть">×</button><button type="button" class="pv" id="lbP" aria-label="Назад">‹</button>
+  <button type="button" class="nx" id="lbN" aria-label="Вперёд">›</button><div class="c" id="lbC"></div></dialog>
+<script src="data/data.js?v=1794590659"></script>
+<script src="data/projects.js?v=1797594326"></script>
+<script src="data/page-urls.js"></script>
+<script src="assets/site.js?v=1796127255"></script>
+<script src="assets/projects.js?v=1794590659"></script>
+<script>
+(function () {
+  const { esc, qs } = HA;
+  // формат страницы — как на старом homeart.pro: баннер-слайдер → название и автор → текст и портрет → логотипы фабрик → галерея
+  const p = PROJECTS.find(x => x.id === (document.body.dataset.recordId || qs.get('id'))) || PROJECTS[0];
+  const d = DESIGNERS.find(x => x.projects.includes(p.id));
+  const links = new Map(Object.entries(p.textLinks || {}));
+  function paragraph(text) {
+    const matches = [...links].flatMap(([name, href]) => {
+      const start = text.indexOf(name);
+      return start < 0 ? [] : [{ name, href, start }];
+    }).sort((a, b) => a.start - b.start);
+    let result = '';
+    let end = 0;
+    for (const { name, href, start } of matches) {
+      result += esc(text.slice(end, start)) + '<a href="' + esc(href) + '">' + esc(name) + '</a>';
+      links.delete(name);
+      end = start + name.length;
+    }
+    return result + esc(text.slice(end));
+  }
+  const slides = p.slides.length ? p.slides : p.photos.slice(0, 1);
+  const all = slides.concat(p.gallery);   // порядок для просмотра во весь экран
+  PJ.meta(p.meta.title, p.meta.description, slides[0]);
+  const author = d ? `<a href="${HA.entryURL('designer', d.id)}">${esc(p.author)}</a>` : esc(p.author);
+  const more = (d ? d.projects.filter(id => id !== p.id).map(id => PROJECTS.find(x => x.id === id)).filter(Boolean) : [])
+    .concat(PROJECTS.filter(x => x.id !== p.id && !(d && d.projects.includes(x.id)))).slice(0, 2);
+  document.getElementById('main').innerHTML = `
+    <section class="pban" data-hdr-over aria-label="Фото проекта">
+      ${slides.map((s, i) => `<figure class="${i ? '' : 'on'}" data-i="${i}"><img src="${s}" alt="${esc(p.photoAlt?.[s] || (p.title + ', фото ' + (i + 1)))}" ${i ? 'loading="lazy"' : ''}></figure>`).join('')}
+      ${slides.length > 1 ? `<div class="pban__dots">${slides.map((s, i) => `<button type="button" class="${i ? '' : 'on'}" data-s="${i}" aria-label="Фото ${i + 1}"></button>`).join('')}</div>` : ''}
+    </section>
+    <div class="wrap">
+      <div class="crumbs"><a href="./">Главная</a><span>/</span><a href="./projects/">Проекты</a><span>/</span><span>${esc(p.title)}</span></div>
+      <h1 class="ptitle">${esc(p.h1 || p.title)}</h1>
+      ${p.author ? `<p class="pby">${author}</p>` : ''}
+      <div class="pbody">
+        <div class="ptext">${p.text.map(t => t.startsWith('## ') ? `<h2>${esc(t.slice(3))}</h2>` : `<p>${paragraph(t)}</p>`).join('')}
+          <button type="button" class="btn" data-call="Проект: ${esc(p.title)}" style="margin-top:28px">Обсудить проект</button></div>
+        ${p.authorPhoto ? `<figure class="pportrait"><img src="${p.authorPhoto}" alt="${esc(p.author)}"></figure>` : ''}
+      </div>
+      ${p.logos.length ? `<div class="plogos" aria-label="Фабрики в проекте">${p.logos.map(l => `<span><img loading="lazy" src="${l}" alt=""></span>`).join('')}</div>` : ''}
+    </div>
+    ${p.gallery.length ? `<section class="pgal" aria-label="Галерея проекта"><div class="pgal__in">${p.gallery.map((s, i) =>
+      `<figure data-i="${slides.length + i}"><img loading="lazy" src="${s}" alt="${esc(p.photoAlt?.[s] || p.title)}"></figure>`).join('')}</div></section>` : ''}
+    ${more.length ? `<div class="wrap"><section class="pmore"><div class="sec__h"><h2>${d && d.projects.length > 1 ? 'Ещё проекты автора' : 'Другие проекты'}</h2><a class="link" href="./projects/">Все проекты →</a></div>
+      <div class="ptiles">${PJ.tiles(more)}</div></section></div>` : ''}`;
+  PJ.lightbox(all);
+  PJ.slider(document.querySelector('.pban'));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заголовок новости — Журнал HOMEART</title>
+<meta name="description" content="Описание для поиска: 140–160 знаков — о чём новость и почему она важна дизайнеру.">
+<!-- на боевом: canonical https://homeart.pro/journal/<адрес>/, превью og, JSON-LD NewsArticle + BreadcrumbList -->
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/journal/journal.css">
+</head>
+<body data-page="journal" data-root="">
+<div id="hdr"></div>
+<main>
+  <article class="wrap" style="padding-bottom:clamp(56px,7vw,104px)">
+    <div class="crumbs"><a href="index.html">Главная</a><span>/</span><a href="_variants/journal/index.html">Журнал</a><span>/</span><span>Новости</span></div>
+    <header class="jr-news-head" style="margin-top:clamp(16px,2vw,32px)">
+      <div class="jr-meta"><span>Новость</span><i></i><span>Дата</span><span class="jr-sample">образец</span></div>
+      <h1 class="jr-title">Заголовок новости — коротко и по сути</h1>
+      <p class="jr-lead">Лид: одна фраза — что случилось и почему это интересно дизайнеру.</p>
+    </header>
+    <div class="jr-ph jr-banner"><img src="img/photo/showroom-lounge.jpg" alt="Экспозиция в шоуруме HOMEART" fetchpriority="high"></div>
+    <div class="jr-news-body">
+      <p class="jr-hole">Абзац 1. Суть новости: что за предмет, коллекция, поступление или изменение.</p>
+      <p class="jr-hole">Абзац 2. Подробности: где посмотреть, сроки, что важно для проекта.</p>
+    </div>
+    <a class="jr-rel" href="factories.html">
+      <div class="jr-ph"><img src="img/photo/int-20.jpg" alt="" loading="lazy"></div>
+      <div><div class="jr-meta"><span>По теме</span></div><b>Страница фабрики</b><span class="link" style="margin-top:8px;display:inline-flex">Смотреть</span></div>
+    </a>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px">
+      <button type="button" class="btn" data-call="Журнал: новость">Обсудить проект</button>
+      <a class="btn btn--line" href="_variants/journal/index.html">Все статьи</a>
+    </div>
+  </article>
+</main>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

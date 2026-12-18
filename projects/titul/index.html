@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Диван посередине гостиной в квартире 87 м² в ЖК TITUL | HOMEART</title>
+<!-- og: описание и превью для мессенджеров — _build/og_meta.py -->
+<meta name="description" content="Как Babayants Architects разделили гостиную и столовую с помощью большого дивана B&amp;B Italia из шести модулей. Фото интерьера квартиры с видом на центр Москвы.">
+<meta property="og:site_name" content="HOMEART">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Диван посередине гостиной в квартире 87 м² в ЖК TITUL | HOMEART">
+<meta property="og:description" content="Как Babayants Architects разделили гостиную и столовую с помощью большого дивана B&amp;B Italia из шести модулей. Фото интерьера квартиры с видом на центр Москвы.">
+<meta property="og:image" content="https://homeart.pro/img/projects/titul/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /og -->
+<link rel="stylesheet" href="assets/fonts.css?v=1794590659">
+<link rel="stylesheet" href="assets/site.css?v=1794590659">
+<link rel="stylesheet" href="assets/projects.css?v=1794590659">
+<link rel="canonical" href="https://homeart.pro/projects/titul/">
+<meta property="og:url" content="https://homeart.pro/projects/titul/">
+</head>
+<body data-source="project.html" data-record-id="titul" data-canonical="https://homeart.pro/projects/titul/" data-page="projects" data-root="">
+<div id="hdr"></div>
+<main id="main"><noscript><div class="wrap"><h1>Квартира 87 м² с модульным диваном в ЖК TITUL</h1><p>Как Babayants Architects разделили гостиную и столовую с помощью большого дивана B&amp;B Italia из шести модулей. Фото интерьера квартиры с видом на центр Москвы.</p><p>Из окон квартиры площадью 87 м² в ЖК TITUL виден центр Москвы. Вдоль окон архитекторы Babayants Architects расположили столовую и гостиную. Большой оливковый диван поставили посередине комнаты, между обеденным столом и телевизором.</p><h2>Как большой диван разделяет гостиную и столовую</h2><p>Для этой комнаты архитекторы собрали двусторонний диван <a href="/factories/?q=B%26B%20Italia">B&amp;B Italia</a> из шести модулей. С одной стороны удобно смотреть телевизор, с другой — общаться с теми, кто сидит за обеденным столом.</p><p>По словам архитекторов, в этом проекте они искали равновесие между тёплыми и холодными фактурами. В гостиной рядом с мягкими оливковыми модулями стоят два круглых журнальных столика e15 из белого мрамора. Их гладкие поверхности выделяются на фоне тёмного пола.</p><p>У дивана поставили напольный светильник Brokis с тёплым светом.</p><p>В прихожей перед зеркалом стоит ещё один предмет B&amp;B Italia — пуф в светлой обивке.</p><h2>Столовая у окон</h2><p>В обеденной зоне круглый стол B&amp;B Italia окружили стульями Massproductions в светлой обивке. Над столом подвесили светильник Apparatus. Его тонкая линия хорошо видна на фоне высоких окон.</p><h2>Свет в спальне и ванной</h2><p>В спальне у стола рядом с кроватью стоит стул Massproductions. Над столом висит светильник Brokis. Для ванной архитекторы выбрали подвес Juniper.</p></div></noscript></main>
+<div id="ftr"></div>
+<dialog class="plb" id="lb" aria-label="Фото проекта"><div class="plb__t" id="lbT"></div>
+  <button type="button" class="x" id="lbX" aria-label="Закрыть">×</button><button type="button" class="pv" id="lbP" aria-label="Назад">‹</button>
+  <button type="button" class="nx" id="lbN" aria-label="Вперёд">›</button><div class="c" id="lbC"></div></dialog>
+<script src="data/data.js?v=1794590659"></script>
+<script src="data/projects.js?v=1797504325"></script>
+<script src="data/page-urls.js"></script>
+<script src="assets/site.js?v=1796127255"></script>
+<script src="assets/projects.js?v=1794590659"></script>
+<script>
+(function () {
+  const { esc, qs } = HA;
+  // формат страницы — как на старом homeart.pro: баннер-слайдер → название и автор → текст и портрет → логотипы фабрик → галерея
+  const p = PROJECTS.find(x => x.id === (document.body.dataset.recordId || qs.get('id'))) || PROJECTS[0];
+  const d = DESIGNERS.find(x => x.projects.includes(p.id));
+  const links = new Map(Object.entries(p.textLinks || {}));
+  function paragraph(text) {
+    const matches = [...links].flatMap(([name, href]) => {
+      const start = text.indexOf(name);
+      return start < 0 ? [] : [{ name, href, start }];
+    }).sort((a, b) => a.start - b.start);
+    let result = '';
+    let end = 0;
+    for (const { name, href, start } of matches) {
+      result += esc(text.slice(end, start)) + '<a href="' + esc(href) + '">' + esc(name) + '</a>';
+      links.delete(name);
+      end = start + name.length;
+    }
+    return result + esc(text.slice(end));
+  }
+  const slides = p.slides.length ? p.slides : p.photos.slice(0, 1);
+  const all = slides.concat(p.gallery);   // порядок для просмотра во весь экран
+  PJ.meta(p.meta.title, p.meta.description, slides[0]);
+  const author = d ? `<a href="${HA.entryURL('designer', d.id)}">${esc(p.author)}</a>` : esc(p.author);
+  const more = (d ? d.projects.filter(id => id !== p.id).map(id => PROJECTS.find(x => x.id === id)).filter(Boolean) : [])
+    .concat(PROJECTS.filter(x => x.id !== p.id && !(d && d.projects.includes(x.id)))).slice(0, 2);
+  document.getElementById('main').innerHTML = `
+    <section class="pban" data-hdr-over aria-label="Фото проекта">
+      ${slides.map((s, i) => `<figure class="${i ? '' : 'on'}" data-i="${i}"><img src="${s}" alt="${esc(p.photoAlt?.[s] || (p.title + ', фото ' + (i + 1)))}" ${i ? 'loading="lazy"' : ''}></figure>`).join('')}
+      ${slides.length > 1 ? `<div class="pban__dots">${slides.map((s, i) => `<button type="button" class="${i ? '' : 'on'}" data-s="${i}" aria-label="Фото ${i + 1}"></button>`).join('')}</div>` : ''}
+    </section>
+    <div class="wrap">
+      <div class="crumbs"><a href="./">Главная</a><span>/</span><a href="./projects/">Проекты</a><span>/</span><span>${esc(p.title)}</span></div>
+      <h1 class="ptitle">${esc(p.h1 || p.title)}</h1>
+      ${p.author ? `<p class="pby">${author}</p>` : ''}
+      <div class="pbody">
+        <div class="ptext">${p.text.map(t => t.startsWith('## ') ? `<h2>${esc(t.slice(3))}</h2>` : `<p>${paragraph(t)}</p>`).join('')}
+          <button type="button" class="btn" data-call="Проект: ${esc(p.title)}" style="margin-top:28px">Обсудить проект</button></div>
+        ${p.authorPhoto ? `<figure class="pportrait"><img src="${p.authorPhoto}" alt="${esc(p.author)}"></figure>` : ''}
+      </div>
+      ${p.logos.length ? `<div class="plogos" aria-label="Фабрики в проекте">${p.logos.map(l => `<span><img loading="lazy" src="${l}" alt=""></span>`).join('')}</div>` : ''}
+    </div>
+    ${p.gallery.length ? `<section class="pgal" aria-label="Галерея проекта"><div class="pgal__in">${p.gallery.map((s, i) =>
+      `<figure data-i="${slides.length + i}"><img loading="lazy" src="${s}" alt="${esc(p.photoAlt?.[s] || p.title)}"></figure>`).join('')}</div></section>` : ''}
+    ${more.length ? `<div class="wrap"><section class="pmore"><div class="sec__h"><h2>${d && d.projects.length > 1 ? 'Ещё проекты автора' : 'Другие проекты'}</h2><a class="link" href="./projects/">Все проекты →</a></div>
+      <div class="ptiles">${PJ.tiles(more)}</div></section></div>` : ''}`;
+  PJ.lightbox(all);
+  PJ.slider(document.querySelector('.pban'));
+})();
+</script>
+</body>
+</html>

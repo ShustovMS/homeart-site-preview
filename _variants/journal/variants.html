@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Журнал HOMEART — три варианта оформления</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .vv{padding:clamp(32px,5vw,72px) 0 clamp(72px,9vw,140px)}
+  .vv h1{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(40px,6vw,88px);line-height:.9}
+  .vv .lead{max-width:60ch;margin-top:18px}
+  .vv-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(32px,4vw,56px)}
+  .vv-c{background:var(--white);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column}
+  .vv-c img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+  .vv-c div{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .vv-c b{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:24px;line-height:1.05}
+  .vv-c p{font-size:14.5px;line-height:1.6;color:var(--slate)}
+  .vv-c nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+  @media (max-width:900px){.vv-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="journal" data-root="">
+<div id="hdr"></div>
+<main class="wrap vv">
+  <div class="eyebrow">Журнал · прототип для выбора</div>
+  <h1>Три варианта журнала</h1>
+  <p class="lead">В каждом варианте две страницы: сам журнал и статья о вечере Molteni&amp;C и The Cover Project. Остальные материалы в списках — мероприятия из архива Тильды: названия, даты и фото взяты с их страниц, заголовки черновые.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a class="btn" href="_variants/journal/h-index.html">Гибрид: журнал</a><a class="btn btn--line" href="_variants/journal/h-article.html">Гибрид: статья</a></div>
+  <div class="vv-list">
+    <section class="vv-c">
+      <img src="img/journal/molteni-cover-project/cover-card.jpg" alt="">
+      <div>
+        <span class="eyebrow">Вариант A</span><b>Обложка</b>
+        <p>Раздел открывается как обложка номера: огромное «Журнал» поверх фото и анонсы материалов. Дальше — «Содержание» по годам, фото плывёт за курсором. Статья: обложка на весь экран, буквица, вынос цитаты, фото полосами и парами, в конце — следующий материал на весь экран.</p>
+        <nav><a class="btn" href="_variants/journal/a-index.html">Журнал</a><a class="btn btn--line" href="_variants/journal/a-article.html">Статья</a></nav>
+      </div>
+    </section>
+    <section class="vv-c">
+      <img src="img/journal/molteni-cover-project/film.jpg" alt="">
+      <div>
+        <span class="eyebrow">Вариант B</span><b>Разворот</b>
+        <p>Печатная полоса: название журнала, линейки, колонки, рубрика «Коротко» и архив строкой. Статья — журнальный разворот: слева фото, которое меняется вслед за текстом справа, по центру тень сгиба. Фотоотчёт — развороты, которые листаются вбок.</p>
+        <nav><a class="btn" href="_variants/journal/b-index.html">Журнал</a><a class="btn btn--line" href="_variants/journal/b-article.html">Статья</a></nav>
+      </div>
+    </section>
+    <section class="vv-c">
+      <img src="img/journal/molteni-cover-project/sparkling.jpg" alt="" style="object-position:center 30%">
+      <div>
+        <span class="eyebrow">Вариант C</span><b>Стопка журналов</b>
+        <p>Каждое событие — отдельный номер с обложкой. Свежие номера едут вбок при прокрутке, архив стоит корешками на полке и раскрывается при наведении. Статья открывается как журнал: обложка переворачивается при прокрутке, фотоотчёт листается страницами.</p>
+        <nav><a class="btn" href="_variants/journal/c-index.html">Журнал</a><a class="btn btn--line" href="_variants/journal/c-article.html">Статья</a></nav>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
