@@ -1,0 +1,89 @@
+/* Журнал · гибрид: название с фото в буквах (из B), статьи — глянцевые обложки (из C),
+   статья — вариант A с фото, встроенными в текст. Только токены и шрифты из site.css. */
+
+.hk{font-family:var(--display);font-weight:500;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--graphite)}
+
+/* ---------- название раздела ---------- */
+.h-plate{padding-top:clamp(16px,2vw,28px)}
+.h-plate__row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.h-plate__row img{height:12px;width:auto}
+.h-mast{position:relative;margin:clamp(10px,1.2vw,18px) 0;border-radius:var(--r-lg);overflow:hidden;background:var(--white)}
+.h-mast h1{font-family:var(--display);font-weight:500;text-transform:uppercase;text-align:center;line-height:.78;white-space:nowrap;
+  font-size:clamp(68px,16.2vw,236px);padding:clamp(18px,2vw,30px) 0 clamp(8px,1vw,14px);color:var(--ink)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .h-mast h1{color:transparent;-webkit-background-clip:text;background-clip:text;
+    background-size:cover;background-position:50% 42%;
+    animation:h-pan 26s ease-in-out infinite alternate}
+}
+@keyframes h-pan{from{background-position:30% 35%}to{background-position:70% 55%}}
+.h-mast p{display:flex;justify-content:center;gap:clamp(10px,2vw,28px);flex-wrap:wrap;padding:0 0 clamp(14px,1.6vw,22px)}
+.h-mast p span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--sand-deep);vertical-align:middle;margin-right:clamp(10px,2vw,28px)}
+.h-nav{display:flex;justify-content:center;border-top:1px solid var(--ink);border-bottom:2px solid var(--ink)}
+.h-nav button{font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:none;border:0;
+  padding:13px clamp(14px,2vw,32px);color:var(--graphite);cursor:pointer;border-left:1px solid var(--line)}
+.h-nav button:first-child{border-left:0}
+.h-nav button.on{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+
+/* ---------- обложки статей ---------- */
+.h-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3.4vw,52px) clamp(18px,2.2vw,34px);
+  padding:clamp(36px,4.4vw,64px) 0 clamp(80px,10vw,150px)}
+.h-cov{position:relative;display:block;aspect-ratio:3/4;color:var(--white);container-type:inline-size;
+  transition:transform .6s var(--ease)}
+.h-cov[hidden]{display:none}
+.h-cov--big{grid-column:span 2;grid-row:span 2}
+/* обрез страниц справа — как у стопки журналов */
+.h-cov::before{content:"";position:absolute;top:4px;bottom:4px;right:-6px;width:6px;border-radius:0 2px 2px 0;
+  background:repeating-linear-gradient(90deg,var(--linen) 0 1px,var(--white) 1px 2px);box-shadow:2px 0 6px rgba(33,33,33,.12)}
+.h-cov__in{position:absolute;inset:0;overflow:hidden;border-radius:3px;background:var(--ink);
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 22px 46px -18px rgba(33,33,33,.55),0 6px 14px rgba(33,33,33,.14);
+  display:flex;flex-direction:column;justify-content:space-between}
+.h-cov__in>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.h-cov__in::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(33,33,33,.5) 0%,rgba(33,33,33,0) 22%,rgba(33,33,33,0) 48%,rgba(33,33,33,.82) 100%)}
+/* глянец: постоянный блик и полоса света при наведении */
+.h-cov__in::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;mix-blend-mode:screen;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 44%,rgba(255,255,255,.04) 52%,rgba(255,255,255,0) 60%),
+             linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 22%);
+  background-size:260% 100%,100% 100%;background-position:120% 0,0 0;transition:background-position 1.1s var(--ease)}
+.h-cov__top,.h-cov__bot{position:relative;z-index:2;padding:6.5cqw 6.5cqw 0}
+.h-cov__row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.h-cov__row img{height:max(8px,3.3cqw);width:auto}
+.h-cov__row span{font-family:var(--display);font-weight:500;font-size:max(9px,3.4cqw);letter-spacing:.2em;text-transform:uppercase}
+.h-cov strong{display:block;font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:max(15px,7cqw);line-height:1.02;
+  text-wrap:balance;text-shadow:0 1px 14px rgba(0,0,0,.3)}
+.h-cov--big strong{font-size:5.6cqw}
+.h-cov__bot{padding:0 6.5cqw 6cqw}
+.h-cov__meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4cqw;padding-top:3.4cqw;border-top:1px solid rgba(255,255,255,.35)}
+.h-cov__meta span{font-family:var(--display);font-weight:500;font-size:max(9px,3.1cqw);letter-spacing:.2em;text-transform:uppercase;color:var(--linen)}
+.h-cov__bot svg{width:max(16px,6cqw);height:max(16px,6cqw);stroke:currentColor;fill:none;stroke-width:1.4;flex:none;transition:transform .5s var(--ease)}
+.h-cov:hover,.h-cov:focus-visible{transform:translateY(-10px) rotate(-.8deg)}
+.h-cov:hover .h-cov__in>img{transform:scale(1.045)}
+.h-cov:hover .h-cov__in::after{background-position:-40% 0,0 0}
+.h-cov:hover .h-cov__meta svg{transform:translateX(4px)}
+
+/* ещё статьи */
+.h-more{padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(56px,7vw,104px)}
+.h-more__h{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.h-more__h h2{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(28px,3.4vw,52px);line-height:1}
+.h-more .h-grid{grid-template-columns:repeat(4,minmax(0,1fr));padding:clamp(28px,3vw,44px) 0 0}
+
+/* ---------- планшет и телефон ---------- */
+@media (max-width:1100px){
+  .h-grid,.h-more .h-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .h-cov--big{grid-column:span 2;grid-row:span 2}
+}
+@media (max-width:760px){
+  .h-grid,.h-more .h-grid{grid-template-columns:1fr 1fr;gap:26px 16px}
+  .h-cov--big{grid-column:1 / -1;grid-row:auto}
+  .h-cov:hover{transform:none}
+  .h-cov__row span{white-space:nowrap;letter-spacing:.1em}
+  .h-cov__meta span{letter-spacing:.1em}
+}
+@media (max-width:560px){
+  .h-plate__row .hk:last-child{display:none}
+  .h-mast p span:nth-child(3){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .h-mast h1{animation:none}
+  .h-cov,.h-cov__in>img,.h-cov__in::after{transition:none}
+}

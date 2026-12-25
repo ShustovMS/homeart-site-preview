@@ -1,0 +1,4 @@
+.cph-intro .cph-tags + .cph-actions { margin-block-start: 24px; gap: 16px 24px; }
+.bellavista-collection-cover__actions { justify-content: flex-start; }
+.bellavista-collection-cover__actions .cph-actions { justify-content: flex-start; }
+.factory-photo-progress { width: min(120px, 30vw); height: 6px; accent-color: var(--sand); }

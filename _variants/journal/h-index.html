@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Журнал HOMEART · гибрид</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/journal/h.css?v=1796832088">
+<link rel="stylesheet" href="_variants/journal/t.css?v=1796832088">
+</head>
+<body class="t-dark" data-page="journal" data-root="">
+<div id="hdr"></div>
+<main class="wrap">
+  <!-- название: белая фольга на чёрном, свет от курсора; месяц выпуска — текущий -->
+  <header class="t4"><div class="t4__board" id="paper">
+    <div class="t4__row t-hk"><span id="issue"></span><img src="assets/logo/homeart-mark-white.png" alt="HOMEART"><span>Москва, 3-я Фрунзенская, 1</span></div>
+    <h1 class="t-fit" data-fit="100" data-t="Журнал"><span>Журнал</span></h1>
+  </div></header>
+  <nav class="h-nav" aria-label="Рубрики" id="rubs">
+    <button type="button" class="on" data-r="all" aria-pressed="true">Все</button>
+    <button type="button" data-r="event" aria-pressed="false">События</button>
+    <button type="button" data-r="academy" aria-pressed="false">Academy</button>
+    <button type="button" data-r="archive" aria-pressed="false">Фотоархив</button>
+  </nav>
+
+  <section class="h-grid" id="grid" aria-label="Статьи"></section>
+</main>
+<section class="sec sec--ink jr-band"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap">
+  <div>
+    <div class="eyebrow eyebrow--light">HOMEART Academy</div>
+    <h2 style="margin-top:14px">Анонсы следующих встреч — в Telegram-боте</h2>
+  </div>
+  <a class="btn btn--light" href="https://t.me/homeart_interior_bot?start=site" target="_blank" rel="noopener">Открыть бот</a>
+</div></section>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="_variants/journal/archive-data.js?v=1796832088"></script>
+<script src="_variants/journal/proto-data.js?v=1796832088"></script>
+<script>
+(function () {
+  const J = window.JR, url = s => s.href || '#';
+  document.getElementById('issue').textContent = window.jrIssue();
+
+  /* слово по ширине подложки */
+  const h = document.querySelector('.t4 h1');
+  const fit = () => { h.style.fontSize = '100px'; const w = h.firstElementChild.getBoundingClientRect().width; h.style.fontSize = (100 * h.clientWidth / w) + 'px'; };
+  fit(); document.fonts && document.fonts.ready.then(fit);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fit, 80); });
+
+  /* свет от курсора: тени и перелив фольги поворачиваются */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) addEventListener('pointermove', e => {
+    const r = h.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), l = Math.hypot(dx, dy) || 1;
+    h.style.setProperty('--lx', (dx / l).toFixed(3)); h.style.setProperty('--ly', (dy / l).toFixed(3));
+    h.style.setProperty('--ang', (Math.atan2(dy, dx) * 180 / Math.PI + 90).toFixed(1) + 'deg');
+  });
+
+  document.getElementById('grid').innerHTML = J.map((s, i) => window.hCover(s, url(s), i === 0 ? 'h-cov--big' : '')).join('');
+  document.querySelector('.h-cov img').removeAttribute('loading');
+  const rubs = document.getElementById('rubs');
+  /* рубрики без материалов не показываем */
+  rubs.querySelectorAll('[data-r]').forEach(b => { if (b.dataset.r !== 'all' && !J.some(s => s.rub === b.dataset.r)) b.hidden = true; });
+  rubs.addEventListener('click', e => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    rubs.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    document.querySelectorAll('#grid .h-cov').forEach(c => { c.hidden = b.dataset.r !== 'all' && c.dataset.rub !== b.dataset.r; });
+  });
+})();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

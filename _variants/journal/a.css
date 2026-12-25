@@ -1,0 +1,143 @@
+/* Журнал · вариант A «Обложка»: раздел открывается как обложка номера, дальше — «Содержание».
+   Только токены и шрифты из site.css. */
+
+.ja-k{font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+
+/* ---------- обложка ---------- */
+.ja-cover{position:relative;min-height:max(100svh,680px);display:grid;grid-template-rows:auto 1fr auto;color:var(--white);background:var(--ink);overflow:hidden}
+.ja-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ja-cover::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(33,33,33,.62) 0%,rgba(33,33,33,.12) 34%,rgba(33,33,33,.1) 52%,rgba(33,33,33,.86) 100%)}
+.ja-cover>.wrap{position:relative;z-index:1;width:100%}
+.ja-cover__top{padding-top:calc(var(--hh,76px) + 6px)}
+.ja-issue{display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.45)}
+.ja-mast{font-family:var(--display);font-weight:500;text-transform:uppercase;line-height:.8;font-size:clamp(72px,20.6vw,292px);
+  margin:12px 0 0 -.04em;white-space:nowrap}
+.ja-lines{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,96px);align-items:end;padding-bottom:clamp(28px,4vw,56px)}
+.ja-main .ja-k{color:var(--linen)}
+.ja-main h2{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(30px,3.9vw,60px);line-height:1;margin-top:14px;max-width:18ch}
+.ja-main p{font-weight:300;font-size:clamp(16px,1.3vw,19px);line-height:1.55;margin-top:16px;max-width:46ch;color:rgba(255,255,255,.88)}
+.ja-main .link{color:var(--white);margin-top:22px}
+.ja-side{display:grid;gap:0}
+.ja-side a{display:block;padding:16px 0;border-top:1px solid rgba(255,255,255,.4)}
+.ja-side a .ja-k{color:var(--linen);font-size:10px}
+.ja-side a b{display:block;font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(15px,1.25vw,19px);line-height:1.15;margin-top:8px}
+.ja-side a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* ---------- разворот: вторая статья номера ---------- */
+.ja-spread{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,120px);align-items:center;padding:clamp(72px,9vw,150px) 0}
+.ja-spread .jpic{aspect-ratio:4/5;overflow:hidden;border-radius:var(--r-lg);background:var(--linen)}
+.ja-spread .jpic img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.ja-spread:hover .jpic img{transform:scale(1.03)}
+.ja-spread .ja-k{color:var(--graphite)}
+.ja-spread h2{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(34px,5vw,84px);line-height:.95;margin-top:20px}
+.ja-spread p{font-weight:300;font-size:clamp(17px,1.5vw,22px);line-height:1.5;color:var(--slate);margin-top:22px;max-width:36ch}
+.ja-spread .link{margin-top:28px}
+
+/* ---------- содержание ---------- */
+.ja-toc{padding-bottom:clamp(72px,9vw,140px)}
+.ja-toc__head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.ja-toc__head h2{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(44px,7vw,112px);line-height:.85}
+.ja-chips{display:flex;gap:6px;flex-wrap:wrap}
+.ja-chips button{font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ja-chips button.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.ja-year{display:grid;grid-template-columns:minmax(120px,2fr) minmax(0,10fr);gap:24px;border-bottom:1px solid var(--line)}
+.ja-year[hidden]{display:none}
+.ja-year__n{font-weight:300;font-size:clamp(40px,5vw,80px);line-height:1;color:var(--sand-deep);padding-top:22px}
+.ja-year__n span{position:sticky;top:calc(var(--hh,76px) + 16px)}
+.ja-row{display:grid;grid-template-columns:56px minmax(0,1fr) 150px 170px 22px;gap:20px;align-items:baseline;padding:24px 0;border-top:1px solid var(--line)}
+.ja-row:first-child{border-top:0}
+.ja-row[hidden]{display:none}
+.ja-row__n{font-weight:300;font-size:15px;color:var(--graphite-2)}
+.ja-row b{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(19px,2vw,32px);line-height:1.05;transition:transform .45s var(--ease)}
+.ja-row .ja-k{color:var(--graphite);font-size:10px}
+.ja-row svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.4;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .45s var(--ease)}
+.ja-row:hover b{transform:translateX(14px)}
+.ja-row:hover svg{opacity:1;transform:none}
+.ja-row__t{display:none}
+/* фото плывёт за курсором */
+.ja-peek{position:fixed;left:0;top:0;z-index:40;width:clamp(220px,18vw,300px);aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;pointer-events:none;
+  opacity:0;transform:translate3d(-999px,0,0);transition:opacity .25s var(--ease);box-shadow:0 24px 60px rgba(33,33,33,.28)}
+.ja-peek.on{opacity:1}
+.ja-peek img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- статья ---------- */
+.ja-hero{position:relative;min-height:max(100svh,640px);display:grid;grid-template-rows:auto 1fr auto;color:var(--white);background:var(--ink);overflow:hidden}
+.ja-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ja-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,33,33,.6) 0%,rgba(33,33,33,.05) 30%,rgba(33,33,33,.2) 55%,rgba(33,33,33,.88) 100%)}
+.ja-hero>.wrap{position:relative;z-index:1;width:100%}
+.ja-hero .ja-issue a:hover{text-decoration:underline}
+.ja-hero h1{font-family:var(--display);font-weight:500;text-transform:uppercase;padding-bottom:clamp(32px,5vw,72px)}
+.ja-hero h1 .big{display:block;font-size:clamp(44px,8.2vw,140px);line-height:.88;max-width:12ch}
+.ja-hero h1 .deck{display:block;font-family:var(--sans);font-weight:300;font-size:clamp(19px,2.3vw,36px);line-height:1.15;margin-top:18px;max-width:28ch}
+
+.ja-credits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.ja-credits dt{font-family:var(--display);font-weight:500;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--graphite-2)}
+.ja-credits dd{font-size:14px;line-height:1.45;margin-top:8px}
+.ja-credits a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sand)}
+
+.ja-body{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;padding:clamp(48px,6vw,96px) 0}
+.ja-body>*{grid-column:3 / span 7}
+.ja-lead{font-weight:300;font-size:clamp(21px,2vw,30px);line-height:1.38;color:var(--ink)}
+.ja-body p:not(.ja-lead){font-size:18px;line-height:1.75;color:var(--slate);margin-top:24px}
+.ja-body p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sand)}
+.ja-drop::first-letter{float:left;font-family:var(--display);font-weight:500;font-size:5.4em;line-height:.78;margin:.07em .1em 0 -.03em;color:var(--ink)}
+.ja-quote{grid-column:2 / span 10 !important;margin:clamp(40px,5vw,72px) 0;padding:clamp(28px,3vw,44px) 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.ja-quote p{font-weight:300 !important;font-size:clamp(26px,3.4vw,54px) !important;line-height:1.12 !important;color:var(--ink) !important;margin:0 !important;max-width:22ch}
+.ja-quote footer{margin-top:20px}
+.ja-quote footer .ja-k{color:var(--graphite)}
+
+/* фото-развороты */
+.ja-ph{display:grid;gap:clamp(12px,1.6vw,24px);padding-bottom:clamp(64px,8vw,128px)}
+.ja-ph button:not(.btn){display:block;width:100%;padding:0;border:0;background:var(--linen);cursor:zoom-in;overflow:hidden;border-radius:var(--r-lg)}
+.ja-ph button img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.ja-ph button:hover img{transform:scale(1.02)}
+.ja-full button{border-radius:0;aspect-ratio:16/9;max-height:94svh}
+.ja-pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(12px,1.6vw,24px);align-items:end}
+.ja-pair--r{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.ja-pair--eq{grid-template-columns:1fr 1fr}
+.ja-pair .p{aspect-ratio:4/5}.ja-pair .l{aspect-ratio:3/2}
+.ja-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.ja-trio button{aspect-ratio:2/3}
+.ja-cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:baseline;font-size:13px;color:var(--graphite);padding-top:4px}
+.ja-cap .btn{flex:none}
+
+/* следующий материал */
+.ja-next{position:relative;display:block;min-height:min(86svh,820px);color:var(--white);background:var(--ink);overflow:hidden}
+.ja-next img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ja-next:hover img{transform:scale(1.03)}
+.ja-next::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,33,33,.2),rgba(33,33,33,.85))}
+.ja-next .wrap{position:relative;z-index:1;min-height:inherit;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(36px,5vw,72px)}
+.ja-next .ja-k{color:var(--linen)}
+.ja-next b{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(36px,6.4vw,110px);line-height:.9;margin-top:16px;max-width:14ch}
+
+/* ---------- телефон и планшет ---------- */
+@media (max-width:980px){
+  .ja-lines{grid-template-columns:1fr}
+  .ja-side{grid-template-columns:1fr 1fr;gap:0 16px}
+  .ja-spread{grid-template-columns:1fr}
+  .ja-row{grid-template-columns:72px minmax(0,1fr);gap:6px 16px;align-items:start}
+  .ja-row__n,.ja-row svg{display:none}
+  .ja-row__t{display:block;grid-row:span 3;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--linen)}
+  .ja-row__t img{width:100%;height:100%;object-fit:cover}
+  .ja-row b{grid-column:2}
+  .ja-row .ja-k{grid-column:2}
+  .ja-year{grid-template-columns:1fr}
+  .ja-year__n{padding-top:28px}
+  .ja-body>*{grid-column:1 / -1}
+  .ja-quote{grid-column:1 / -1 !important}
+  .ja-credits{grid-template-columns:1fr 1fr}
+  .ja-peek{display:none}
+}
+@media (max-width:640px){
+  .ja-hm{display:none}
+  .ja-side{grid-template-columns:1fr}
+  .ja-pair,.ja-pair--r,.ja-pair--eq{grid-template-columns:1fr}
+  .ja-trio{grid-template-columns:1fr 1fr}
+  .ja-trio button:last-child{grid-column:span 2;aspect-ratio:4/3}
+  .ja-full button{aspect-ratio:4/3}
+  .ja-body p:not(.ja-lead){font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ja-row b,.ja-row svg,.ja-spread .jpic img,.ja-ph button img,.ja-next img{transition:none}
+}

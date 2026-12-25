@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A · Сравнение — Rimadesio — концепт</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="_variants/factory-mag/mag.css">
+<style>
+/* A · ОБЛОЖКА — уровень «Сравнение коллекций».
+   Обложка из четырёх снимков несёт только заголовок; ответ «чем отличаются» — сразу ниже, на светлом фоне,
+   по одной карточке на коллекцию (решение 03.12.2026: длинный текст поверх фото плохо читался). */
+.ac-hero{position:relative;min-height:min(72dvh,760px);display:grid;align-items:end;color:#fff;background:var(--ink);isolation:isolate}
+.ac-hero__strip{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--ink)}
+.ac-hero__strip .mg-ph{border-radius:0;background:var(--ink-soft)}
+.ac-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(33,33,33,.5) 0%,rgba(33,33,33,0) 60%),linear-gradient(180deg,rgba(33,33,33,.55) 0%,rgba(33,33,33,.2) 28%,rgba(33,33,33,.5) 55%,rgba(33,33,33,.9) 100%)}
+.ac-hero__in{width:100%;padding-top:calc(var(--hh) + 88px);padding-bottom:clamp(32px,6vh,64px)}
+.ac-hero .mg-crumbs{position:absolute;top:calc(var(--hh) + 20px)}
+.ac-hero .mg-h1pre{color:var(--linen)}
+.ac-hero .mg-name{font-size:clamp(34px,5vw,80px);max-width:14ch}
+.ac-hero__go{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-family:var(--display);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:#fff;border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:6px}
+.ac-hero__go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;transform:rotate(90deg)}
+
+/* ответ на вопрос страницы: по карточке на каждую систему (число систем не заявляем — замечание Михаила 03.12) */
+.ac-sum{background:var(--white)}
+.ac-sum__head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,96px);align-items:end}
+.ac-sum__head p.mg-body{justify-self:end}
+.ac-sum__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(36px,4vw,56px)}
+.ac-card{display:flex;flex-direction:column;gap:14px}
+/* строки карточек (фото, имя, определение, «подойдёт», ссылка) выровнены между колонками */
+@supports (grid-template-rows:subgrid){@media (min-width:641px){.ac-card{display:grid;grid-row:span 5;grid-template-rows:subgrid;gap:14px}}}
+.ac-card .mg-ph{aspect-ratio:4/3}
+.ac-card b{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(24px,2.2vw,34px);line-height:1;margin-top:8px}
+.ac-card__def{font-size:16px;line-height:1.5;color:var(--ink)}
+.ac-card__need{padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--slate)}
+.ac-card__need span{display:block;font-family:var(--display);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--graphite);margin-bottom:4px}
+.ac-card__go{margin-top:auto;padding-top:6px;font-family:var(--display);font-size:11px;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.ac-card__go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;transition:transform .3s var(--ease)}
+.ac-card:hover .ac-card__go svg{transform:translateX(4px)}
+.ac-sum h2,.ac-tab h2,.ac-faq h2{font-size:clamp(28px,3vw,44px)}
+@media (max-width:980px){.ac-sum__head{grid-template-columns:1fr}.ac-sum__head p.mg-body{justify-self:start}.ac-sum__grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .ac-hero{min-height:78svh}
+  .ac-hero__strip{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+  .ac-sum__grid{grid-template-columns:1fr;gap:0}
+  /* на телефоне карточка — строка: миниатюра слева, текст справа */
+  .ac-card{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 16px;padding:18px 0;border-top:1px solid var(--line)}
+  .ac-card .mg-ph{grid-row:1/5;aspect-ratio:1;align-self:start}
+  .ac-card b{margin-top:0;font-size:22px}
+  .ac-card__def{font-size:15px}
+  .ac-card__need{border-top:0;padding-top:4px;font-size:13px}
+  .ac-card__go{padding-top:4px}
+}
+
+.ac-tab{background:var(--mist);--mg-bg:var(--mist)}
+.ac-tab .mg-cmp{--mg-bg:var(--mist);margin-top:40px}
+.ac-tab__head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.ac-tab__head p{font-size:13px;color:var(--graphite)}
+
+.ac-faq{background:var(--white)}
+.ac-faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,120px)}
+.ac-faq h2{position:sticky;top:calc(var(--hh) + 88px)}
+@media (max-width:980px){.ac-faq .wrap{grid-template-columns:1fr}.ac-faq h2{position:static}}
+
+.a-cta{background:var(--sand);color:var(--ink)}
+.a-cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.a-cta h2{font-size:clamp(28px,3vw,44px)}
+.a-cta p{color:var(--slate);margin-top:10px}
+</style>
+</head>
+<body class="mag" data-page="kitchen" data-root="">
+<div id="hdr"></div>
+<main id="page"></main>
+<div id="ftr"></div>
+<script src="data/data.js"></script>
+<script src="_variants/factory-mag/rimadesio.js"></script>
+<script src="_variants/factory-mag/rimadesio-levels.js"></script>
+<script src="_variants/factory-mag/mag.js"></script>
+<script>
+const { M, esc, img, ARROW } = MG;
+const C = M.collections;
+const HERO = [0, 4, 0, 0];   // главное фото каждой коллекции на обложке
+document.getElementById('page').innerHTML = `
+<section class="ac-hero" data-hdr-over>
+  <div class="ac-hero__strip">${C.map((c, i) => `<div class="mg-ph">${img(c.photos[HERO[i]], { eager: 1 })}</div>`).join('')}</div>
+  <div class="wrap ac-hero__in">
+    ${MG.crumbs()}
+    ${MG.h1('Сравнение коллекций ' + M.name, M.seo.compare.h1, 'mg-name')}
+    <a class="ac-hero__go" href="#table">К таблице сравнения ${ARROW('r')}</a>
+  </div>
+</section>
+${MG.sub()}
+
+<section class="sec ac-sum"><div class="wrap">
+  <div class="ac-sum__head">
+    <h2>Коротко о каждой системе</h2>
+    <p class="mg-body">Подберите систему под задачу по карточкам или сравните их по одинаковым параметрам в таблице ниже.</p>
+  </div>
+  <div class="ac-sum__grid">
+    ${C.map(c => `<a class="ac-card reveal" href="${MG.href('col', c.slug)}" data-pick="${c.slug}">
+      <div class="mg-ph">${img(c.photos[0])}</div>
+      <b>${esc(c.name)}</b>
+      <p class="ac-card__def">${esc(c.cmp.def[0].toUpperCase() + c.cmp.def.slice(1))}.</p>
+      <p class="ac-card__need"><span>Подойдёт, если нужно</span>${esc(c.cmp.need)}</p>
+      <span class="ac-card__go">О ${esc(c.name)} ${ARROW('r')}</span>
+    </a>`).join('')}
+  </div>
+</div></section>
+
+<section class="sec ac-tab" id="table"><div class="wrap">
+  <div class="ac-tab__head"><h2>Сравнение систем</h2><p>По описаниям фабрики</p></div>
+  ${MG.matrix()}
+</div></section>
+
+<section class="sec ac-faq"><div class="wrap">
+  <h2>Частые вопросы</h2>
+  ${MG.faq()}
+</div></section>
+
+<section class="sec sec--tight a-cta"><div class="wrap">
+  <div><h2>${esc(M.cta.title)}</h2><p>${esc(M.cta.lead)}</p></div>
+  <button type="button" class="btn" data-call="${esc(M.name)}: сравнение систем хранения">${esc(M.cta.btn)}</button>
+</div></section>`;
+MG.pick(); MG.reveal(); MG.switcher(); MG.gallery();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+/* Журнальные шаблоны страницы фабрики — ЭКСПЕРИМЕНТ (_variants, на сервер не выкладывается).
+   Только цвета и шрифты бренда из site.css: --ink, --ink-soft, --slate, --graphite, --sand, --linen, --mist, белый.
+   Правило скруглений: фото «в край экрана» — без скругления, фото внутри полей — var(--r-lg), кнопки — овал. */
+
+.mag{--hh:72px}
+.mag main{overflow-x:clip}
+.mag .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.mag .reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.mag .reveal{opacity:1;transform:none;transition:none}}
+
+/* крупный набор: Museo 500, прописные, без разрядки */
+.mg-mast{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:0;line-height:.9;margin:0}
+.mg-name{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:0;line-height:.95;
+  font-size:clamp(40px,6vw,96px)}
+.mg-kicker{font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--graphite)}
+.mg-stand{font-weight:300;font-size:clamp(22px,2.4vw,36px);line-height:1.32;letter-spacing:-.005em;max-width:34ch}
+.mg-body{font-size:15px;line-height:1.7;color:var(--slate);max-width:60ch}
+.mg-num{font-family:var(--display);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0}
+.mg-cap{font-size:12px;line-height:1.5;color:var(--graphite-2);margin-top:10px;max-width:46ch}
+
+.mg-ph{overflow:hidden;border-radius:var(--r-lg);background:var(--linen)}
+.mg-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+a:hover .mg-ph img,.mg-ph:hover img{transform:scale(1.03)}
+.mg-bleed{border-radius:0}
+
+/* факты */
+.mg-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px)}
+.mg-fact b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(28px,3.4vw,52px);line-height:1;text-transform:uppercase}
+.mg-fact span{display:block;margin-top:12px;font-size:13px;line-height:1.5;color:var(--graphite);max-width:26ch}
+@media (max-width:760px){.mg-facts{grid-template-columns:1fr;gap:24px}}
+
+/* характеристики коллекции: три блока, без линеек на каждой строке */
+.mg-specs{display:grid;gap:20px;margin-top:28px}
+.mg-specs dt{font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.mg-specs dd{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--slate)}
+
+/* кнопка-стрелка для карусели */
+.mg-arrow{width:52px;height:52px;border-radius:999px;border:1px solid currentColor;display:inline-grid;place-items:center;
+  transition:background .3s var(--ease),color .3s var(--ease),opacity .3s,transform .16s ease-out}
+.mg-arrow:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mg-arrow:active{transform:scale(.96)}
+.mg-arrow[disabled]{opacity:.3;pointer-events:none}
+.mg-arrow svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5}
+.btn:active{transform:scale(.98)}
+
+/* ── карусель коллекций (общая для шаблонов) ── */
+.mg-rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(72vw,760px);gap:clamp(16px,2vw,32px);
+  overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--gutter);scroll-padding:0 var(--gutter);
+  cursor:grab;overscroll-behavior-x:contain}
+.mg-rail::-webkit-scrollbar{display:none}
+.mg-rail.is-drag{cursor:grabbing;scroll-snap-type:none}
+.mg-rail.is-drag a{pointer-events:none}
+.mg-rail>*{scroll-snap-align:start}
+.mg-rail img{-webkit-user-drag:none;user-select:none}
+.mg-railbar{display:flex;align-items:center;gap:24px;margin-top:32px}
+.mg-prog{flex:1;height:1px;background:var(--line);position:relative}
+.mg-prog i{position:absolute;left:0;top:-1px;height:3px;background:currentColor;width:25%;transition:transform .25s var(--ease)}
+.mg-count{font-family:var(--display);font-weight:500;font-size:13px;font-variant-numeric:tabular-nums;min-width:56px}
+.mg-rail.is-grid{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;
+  scroll-snap-type:none;cursor:auto;padding:0;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+@media (max-width:760px){.mg-rail{grid-auto-columns:86vw}.mg-rail.is-grid{grid-template-columns:1fr}}
+
+/* переключатель концептов (только для просмотра вариантов): уровень × вариант + панель SEO */
+.mg-switch{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;display:grid;gap:4px;padding:6px;
+  border-radius:22px;background:rgba(33,33,33,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 12px 40px rgba(33,33,33,.28);max-width:calc(100vw - 24px)}
+.mg-switch__row{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.mg-switch__row+.mg-switch__row{border-top:1px solid rgba(255,255,255,.12);padding-top:4px}
+.mg-switch a,.mg-switch button{font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;
+  padding:9px 14px;border-radius:999px;white-space:nowrap;opacity:.72;transition:opacity .2s,background .2s}
+.mg-switch a:hover,.mg-switch button:hover{opacity:1}
+.mg-switch a[aria-current],.mg-switch button[aria-expanded=true]{background:#fff;color:var(--ink);opacity:1}
+.mg-switch__seo{margin-left:auto;border:1px solid rgba(255,255,255,.3)}
+@media (max-width:640px){.mg-switch a,.mg-switch button{padding:8px 9px;font-size:10px;letter-spacing:.06em}}
+@media (max-width:640px){.mg-railbar{gap:16px}.mg-railbar .mg-nav{display:none!important}}
+.mg-seo{position:fixed;right:16px;bottom:112px;z-index:91;width:min(420px,calc(100vw - 32px));max-height:60vh;overflow:auto;
+  background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:20px;box-shadow:0 20px 60px rgba(33,33,33,.3)}
+.mg-seo dl{display:grid;gap:12px;margin-top:14px}
+.mg-seo dt{font-family:var(--display);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--graphite)}
+.mg-seo dd{margin:3px 0 0;font-size:13px;line-height:1.45;word-break:break-word}
+
+/* ── многостраничная структура: общие элементы уровней ── */
+.mag .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mg-h1{margin:0;font:inherit}
+.mg-h1pre{display:block;font-family:var(--display);font-weight:500;font-size:clamp(12px,1vw,14px);letter-spacing:.24em;text-transform:uppercase;margin-bottom:.6em}
+.mg-h1 .mg-mast,.mg-h1 .mg-name{display:block}
+.mg-crumbs{padding:0;color:inherit;opacity:.72}
+.mg-crumbs a:hover{opacity:1;color:inherit}
+/* область нажатия ссылок крошек — 44 px по высоте, вид и положение не меняются (отступ компенсирован полем) */
+.mg-crumbs{padding-block:12px;margin-block:-12px}
+.mg-crumbs a{display:inline-block;padding-block:12px;margin-block:-12px}
+/* телефон: крошки в одну строку, листаются вбок; видна текущая страница */
+@media (max-width:640px){.mg-sub__b{display:none}}
+@media (max-width:640px){.mg-crumbs{flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;max-width:calc(100vw - 2 * var(--gutter));font-size:11px}
+  .mg-crumbs.is-cut{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px);mask-image:linear-gradient(90deg,transparent 0,#000 24px)}.mg-crumbs::-webkit-scrollbar{display:none}}
+
+/* меню фабрики: липнет под шапкой, листается вбок на телефоне */
+.mg-sub{position:sticky;top:var(--hh);z-index:40;background:var(--mg-sub-bg,rgba(255,255,255,.92));color:var(--mg-sub-fg,var(--ink));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--mg-sub-line,var(--line))}
+.mg-sub__in{display:flex;align-items:center;gap:4px;padding:10px var(--gutter);overflow-x:auto;scrollbar-width:none;max-width:var(--maxw);margin:0 auto}
+.mg-sub__in::-webkit-scrollbar{display:none}
+.mg-sub a{font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
+  padding:9px 14px;border-radius:999px;opacity:.7;transition:opacity .2s,background .2s,color .2s}
+.mg-sub a:hover{opacity:1}
+.mg-sub a[aria-current]{opacity:1;background:var(--mg-sub-fg,var(--ink));color:var(--mg-sub-on,#fff)}
+.mg-sub__b{font-family:var(--display);font-weight:500;font-size:13px;text-transform:uppercase;margin-right:12px;white-space:nowrap}
+.mg-sub__sep{flex:none;width:1px;height:18px;background:currentColor;opacity:.25;margin:0 8px}
+.mg-sub--dark{--mg-sub-bg:rgba(33,33,33,.9);--mg-sub-fg:#fff;--mg-sub-on:var(--ink);--mg-sub-line:rgba(255,255,255,.1)}
+
+/* таблица сравнения: цвета задаёт вариант через --mg-fg / --mg-mute / --mg-line / --mg-pick */
+.mg-cmp{--mg-fg:var(--ink);--mg-mute:var(--slate);--mg-line:var(--line);--mg-pick:rgba(193,187,175,.28);
+  overflow-x:auto;scrollbar-width:thin;outline-offset:4px;color:var(--mg-fg)}
+.mg-cmp table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:880px}
+.mg-cmp col,.mg-cmp td,.mg-cmp th{vertical-align:top;text-align:left}
+.mg-cmp thead td,.mg-cmp tbody th{width:168px}
+.mg-cmp thead th{padding:0 12px 20px;font-weight:400}
+.mg-cmp thead th a{display:grid;gap:8px}
+.mg-cmp thead .mg-ph{display:block;aspect-ratio:4/3;margin-bottom:8px}
+.mg-cmp thead b{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(20px,1.8vw,28px);line-height:1}
+.mg-cmp thead .mg-kicker{color:var(--mg-mute);letter-spacing:.16em}
+.mg-cmp tbody th{font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:18px 16px 18px 0;color:var(--mg-fg)}
+.mg-cmp tbody td{padding:18px 12px;font-size:14px;line-height:1.55;color:var(--mg-mute);border-top:1px solid var(--mg-line)}
+.mg-cmp tbody tr th{border-top:1px solid var(--mg-line)}
+.mg-cmp tbody tr:first-child td{color:var(--mg-fg);font-size:16px;font-weight:400}
+.mg-cmp [data-col]{transition:background .2s}
+.mg-cmp .is-pick{background:var(--mg-pick)}
+.mg-marks{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.mg-marks li{font-size:12px;line-height:1.35;padding:6px 10px;border:1px solid var(--mg-line);border-radius:999px;color:var(--mg-fg)}
+.mg-cmp__go td{display:table-cell}
+.mg-cmp__go .link{display:inline-block;margin-right:16px;color:var(--mg-fg)}
+.mg-cmp__ph{font-size:12px;color:var(--mg-mute);text-decoration:underline;text-underline-offset:3px}
+/* телефон: сравнение двух выбранных коллекций рядом (таблица остаётся в разметке для поиска) */
+.mg-cmpm{display:none;margin-top:28px;color:var(--mg-fg,var(--ink))}
+.mg-cmpm__pick{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;position:sticky;top:calc(var(--hh) + 56px);z-index:3;
+  padding:10px 0;background:var(--mg-bg,var(--white))}
+.mg-cmpm__pick>span{font-size:13px;color:var(--graphite)}
+.mg-cmpm select{width:100%;appearance:none;-webkit-appearance:none;font:500 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);
+  padding:13px 34px 13px 14px;border:1px solid var(--ink);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23212121' stroke-width='1.6'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/14px}
+.mg-cmpm__row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mg-cmpm__head{margin-top:14px}
+.mg-cmpm__head a{display:grid;gap:8px;align-content:start}
+.mg-cmpm__head .mg-ph{display:block;aspect-ratio:1}
+.mg-cmpm__head b{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:20px;line-height:1}
+.mg-cmpm__head .mg-kicker{font-size:9.5px;letter-spacing:.14em;line-height:1.4}
+.mg-cmpm__k{font-family:var(--display);font-weight:500;font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-top:22px;padding-top:14px;border-top:1px solid var(--mg-line,var(--line));color:var(--graphite)}
+.mg-cmpm__row p{font-size:14px;line-height:1.5;margin-top:8px;color:var(--mg-mute,var(--slate))}
+.mg-cmpm .mg-marks{margin-top:8px}.mg-cmpm .mg-marks li{font-size:11.5px}
+.mg-cmpm__go{margin-top:24px}
+/* таблица на 4+ колонки не помещается и на планшете — до 980 px режим «два выбора» */
+@media (max-width:980px){.mg-cmp{display:none!important}.mg-cmpm{display:block}}
+@media (min-width:561px) and (max-width:980px){.mg-cmpm__head .mg-ph{aspect-ratio:4/3}.mg-cmpm__row{gap:32px}.mg-cmpm__row p{font-size:15px}}
+
+/* частые вопросы */
+.mg-faq{border-top:1px solid var(--mg-line,var(--line))}
+.mg-faq details{border-bottom:1px solid var(--mg-line,var(--line))}
+.mg-faq summary{list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;cursor:pointer;
+  font-weight:300;font-size:clamp(18px,1.6vw,23px);line-height:1.35}
+.mg-faq summary::-webkit-details-marker{display:none}
+.mg-faq summary i{flex:none;width:14px;height:14px;position:relative}
+.mg-faq summary i::before,.mg-faq summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:currentColor;transition:transform .25s cubic-bezier(.23,1,.32,1)}
+.mg-faq summary i::after{transform:rotate(90deg)}
+.mg-faq details[open] summary i::after{transform:rotate(0)}
+.mg-faq p{padding:0 0 24px;max-width:68ch;font-size:15px;line-height:1.7;color:var(--mg-mute,var(--slate))}
+
+/* ── галерея коллекции (вместо отдельной страницы коллекции): z-index 95 — выше шапки (60), ниже заявки (.modal 100) ── */
+.mg-gal{position:fixed;inset:0;z-index:95;background:var(--ink);color:#e7e6e6;display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;opacity:0;visibility:hidden;transition:opacity .25s ease-out,visibility 0s .25s}
+.mg-gal.is-open{opacity:1;visibility:visible;transition:opacity .25s ease-out}
+.mg-gal__top{display:flex;align-items:center;gap:24px;padding:16px var(--gutter)}
+.mg-gal__t{flex:1;min-width:0}
+.mg-gal__t b{display:block;font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(20px,2vw,28px);color:#fff;line-height:1.1}
+.mg-gal__t span{font-size:12px;color:#a6a29a}
+.mg-gal__top .mg-count{color:#fff}
+.mg-gal__x{width:48px;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;color:#fff;transition:background .2s,transform .16s ease-out}
+.mg-gal__x:hover{background:#fff;color:var(--ink)}
+.mg-gal__x:active{transform:scale(.96)}
+.mg-gal__x svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.5;fill:none}
+.mg-gal__stage{position:relative;min-height:0;touch-action:pan-y;user-select:none}
+.mg-gal__stage img{position:absolute;top:0;bottom:0;left:clamp(16px,7vw,120px);right:clamp(16px,7vw,120px);margin:auto;
+  max-width:calc(100% - 2 * clamp(16px,7vw,120px));max-height:100%;width:auto;height:auto;border-radius:var(--r-lg);
+  transition:opacity .3s ease-out,transform .3s cubic-bezier(.23,1,.32,1)}
+.mg-gal__stage img.is-swap{opacity:0;transform:scale(.98)}
+.mg-gal__stage .mg-arrow{position:absolute;top:50%;margin-top:-26px;color:#fff;background:rgba(33,33,33,.4)}
+.mg-gal__stage .mg-arrow:hover{background:#fff;color:var(--ink);border-color:#fff}
+.mg-gal__stage [data-gprev]{left:var(--gutter)}.mg-gal__stage [data-gnext]{right:var(--gutter)}
+.mg-gal__foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;padding:16px var(--gutter) 24px}
+.mg-gal__cap{font-size:13px;color:#bdb9b1;min-height:20px}
+.mg-gal__acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.mg-gal__thumbs{grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.mg-gal__thumbs::-webkit-scrollbar{display:none}
+.mg-gal__thumbs button{flex:none;width:72px;height:54px;border-radius:var(--r);overflow:hidden;opacity:.45;outline-offset:2px;transition:opacity .2s}
+.mg-gal__thumbs button[aria-current],.mg-gal__thumbs button:hover{opacity:1}
+.mg-gal__thumbs img{width:100%;height:100%;object-fit:cover}
+html.mg-lock{overflow:hidden}
+@media (max-width:760px){
+  .mg-gal__stage img{left:8px;right:8px;max-width:calc(100% - 16px)}.mg-gal__stage .mg-arrow{display:none}
+  .mg-gal__foot{grid-template-columns:1fr}.mg-gal__acts{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.mg-gal,.mg-gal__stage img{transition:none}}
+[data-gallery][role=button]{cursor:zoom-in}
+.mg-seo .mg-kicker{color:var(--graphite)}

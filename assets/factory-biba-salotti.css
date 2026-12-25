@@ -1,0 +1,4 @@
+@media (max-width: 640px) { .cph-cover > img { object-position: 42% center; } }
+.biba-salotti-cover__actions { justify-content: flex-start; }
+.biba-salotti-cover__actions .cph-actions { justify-content: flex-start; }
+.factory-photo-progress { width: min(120px, 30vw); height: 6px; accent-color: var(--sand); }

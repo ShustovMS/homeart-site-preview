@@ -1,0 +1,18 @@
+.alt-factory .cph-cover > img { object-position: center 57%; }
+.alt-factory .cph-cover h1 { font-size: clamp(52px, 11vw, 150px); }
+.alt-factory .cph-cover::after {
+  background: linear-gradient(180deg, color-mix(in srgb,var(--ink) 70%,transparent), transparent 28%, transparent 42%, color-mix(in srgb,var(--ink) 92%,transparent));
+}
+.alt-factory .cph-feature img { object-position: center; }
+.alt-pairs { display: grid; gap: 40px; }
+.alt-pair { display: grid; grid-template-columns: minmax(0, .45fr) repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; padding-top: 24px; border-top: 1px solid var(--line); }
+.alt-pair h3 { margin: 8px 0 16px; }
+.alt-pair figure { min-width: 0; }
+.alt-pair figure a { display: block; aspect-ratio: 3 / 2; border-radius: var(--r-lg); overflow: hidden; }
+.alt-pair figure img { width: 100%; height: 100%; object-fit: cover; }
+.alt-pair figcaption { margin-top: 8px; color: var(--graphite); }
+#transformations { scroll-margin-top: calc(var(--hh) + 16px); }
+@media (max-width: 980px) {
+  .alt-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .alt-pair > :first-child { grid-column: 1 / -1; }
+}
